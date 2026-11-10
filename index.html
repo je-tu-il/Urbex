@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urbex Grand Est — Atlas Cartographique & Répertoire Analytique</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: { 950: '#07090e', 900: '#0f141c', 800: '#1b2331', 700: '#2a3548' },
+                        urbex: { orange: '#f97316', green: '#10b981', purple: '#a855f7', blue: '#3b82f6', red: '#ef4444' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #07090e; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #2a3548; border-radius: 3px; }
+        .leaflet-popup-content-wrapper { background: #0f141c; color: #f1f5f9; border: 1px solid #2a3548; border-radius: 12px; }
+        .leaflet-popup-tip { background: #0f141c; }
+        .marker-pin {
+            width: 32px; height: 32px; border-radius: 50% 50% 50% 0;
+            position: absolute; transform: rotate(-45deg); left: 50%; top: 50%;
+            margin: -20px 0 0 -16px; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5); border: 2px solid #ffffff;
+        }
+        .marker-pin span { transform: rotate(45deg); font-size: 14px; }
+    </style>
+</head>
+<body class="bg-dark-950 text-slate-100 min-h-screen flex flex-col font-sans antialiased">
+
+    <!-- Header Navigation -->
+    <header class="border-b border-dark-800 bg-dark-900/90 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-600 to-orange-500 flex items-center justify-center text-white text-xl font-black shadow-lg shadow-orange-500/20">
+                    <i class="fa-solid fa-compass"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-base sm:text-lg font-bold text-white tracking-tight">Atlas Urbex Grand Est</h1>
+                        <span id="spotsBadgeCount" class="px-2 py-0.5 text-xs font-semibold bg-orange-500/10 text-orange-400 border border-orange-500/30 rounded-full">29 spots vérifiés</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Cartographie précise • Fiches de sécurité • Notes /20 & Accessibilité</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="/api/export/gpx" download class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-dark-800 hover:bg-dark-700 text-slate-200 border border-dark-700 rounded-lg transition-colors">
+                    <i class="fa-solid fa-file-export text-orange-400"></i> Exporter GPX
+                </a>
+                <button id="btnEthics" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded-lg transition-colors">
+                    <i class="fa-solid fa-shield-halved"></i> Charte Urbex
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Layout (Map + Sidebar) -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 flex flex-col lg:flex-row gap-5">
+
+        <!-- Sidebar / Filter Panel & Spots List -->
+        <aside class="w-full lg:w-96 flex flex-col gap-4 flex-shrink-0">
+            
+            <!-- Filters Card -->
+            <div class="bg-dark-900 border border-dark-800 rounded-2xl p-4 shadow-xl space-y-3">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-500 text-xs"></i>
+                    <input id="searchInput" type="text" placeholder="Rechercher par nom, ville, code..." class="w-full bg-dark-950 border border-dark-800 rounded-xl pl-8 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-orange-500 transition-colors">
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="text-[11px] font-semibold text-slate-400 block mb-1">Département</label>
+                        <select id="selectDept" class="w-full bg-dark-950 border border-dark-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-orange-500">
+                            <option value="ALL">Tous les départements</option>
+                            <option value="54">54 - Meurthe-et-Moselle</option>
+                            <option value="57">57 - Moselle</option>
+                            <option value="88">88 - Vosges</option>
+                            <option value="67">67 - Bas-Rhin</option>
+                            <option value="68">68 - Haut-Rhin</option>
+                            <option value="51">51 - Marne</option>
+                            <option value="08">08 - Ardennes</option>
+                            <option value="55">55 - Meuse</option>
+                            <option value="52">52 - Haute-Marne</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="text-[11px] font-semibold text-slate-400 block mb-1">Catégorie</label>
+                        <select id="selectTypology" class="w-full bg-dark-950 border border-dark-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-orange-500">
+                            <option value="ALL">Toutes catégories</option>
+                            <option value="Industriel">Industriel</option>
+                            <option value="Sanatorium & Médical">Sanatorium & Médical</option>
+                            <option value="Château & Manoir">Château & Manoir</option>
+                            <option value="Militaire & Fort">Militaire & Fort</option>
+                            <option value="Hôtel & Loisirs">Hôtel & Loisirs</option>
+                            <option value="Religieux">Religieux</option>
+                            <option value="Automobile">Automobile</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between text-xs text-slate-400 pt-1">
+                    <span>Note minimale : <b id="lblMinScore" class="text-orange-400">0</b>/20</span>
+                    <input id="rangeScore" type="range" min="0" max="18" step="1" value="0" class="w-32 accent-orange-500 cursor-pointer">
+                </div>
+            </div>
+
+            <!-- List of filtered spots -->
+            <div class="bg-dark-900 border border-dark-800 rounded-2xl p-3 shadow-xl flex-1 flex flex-col min-h-[350px] lg:max-h-[640px]">
+                <div class="flex items-center justify-between px-2 pb-2 border-b border-dark-800">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Lieux Répertoriés</span>
+                    <span id="spotsCountLabel" class="text-xs text-orange-400 font-mono font-bold">29 spots</span>
+                </div>
+
+                <div id="spotsList" class="flex-1 overflow-y-auto custom-scroll space-y-2 pt-2 pr-1">
+                    <!-- Rempli par JavaScript -->
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Interactive Map Container -->
+        <section class="flex-1 bg-dark-900 border border-dark-800 rounded-2xl p-4 shadow-xl flex flex-col space-y-3 min-h-[500px]">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-map text-orange-400"></i>
+                    <h2 class="text-xs font-bold text-white uppercase tracking-wider">Carte Interactive du Grand Est</h2>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                    <button id="btnRecenter" class="bg-dark-800 hover:bg-dark-700 text-slate-300 px-2.5 py-1 rounded-lg border border-dark-700 transition-colors">
+                        <i class="fa-solid fa-crosshairs mr-1"></i> Recentrer Région
+                    </button>
+                </div>
+            </div>
+
+            <!-- Leaflet Map Div -->
+            <div id="map" class="w-full flex-1 rounded-xl border border-dark-800 z-10 min-h-[420px]"></div>
+        </section>
+
+    </main>
+
+    <!-- Detail Drawer / Modal -->
+    <div id="detailModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-dark-900 border border-dark-800 rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            
+            <!-- Modal Header with Image -->
+            <div class="relative h-56 w-full bg-dark-950 flex-shrink-0">
+                <img id="modalCoverImg" src="" alt="Photo du spot" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/40 to-transparent"></div>
+                <button id="btnCloseModal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="absolute bottom-4 left-5 right-5 flex items-end justify-between">
+                    <div>
+                        <span id="modalCategory" class="text-[10px] font-bold px-2 py-0.5 rounded bg-orange-500/20 text-orange-400 border border-orange-500/30 uppercase tracking-wider">Catégorie</span>
+                        <h2 id="modalTitle" class="text-xl font-extrabold text-white mt-1 drop-shadow-md">Titre du Lieu</h2>
+                        <p id="modalSubtitle" class="text-xs text-slate-300 font-medium">Nom de code & Ville</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="flex items-center gap-1.5 bg-black/60 px-3 py-1 rounded-xl border border-white/10">
+                            <i class="fa-solid fa-star text-amber-400"></i>
+                            <span id="modalScore" class="text-lg font-black text-amber-400">18.5</span>
+                            <span class="text-xs text-slate-400 font-semibold">/ 20</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-6 overflow-y-auto custom-scroll space-y-5 text-xs text-slate-300">
+                
+                <!-- Quick Metrics Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="p-3 bg-dark-950 rounded-xl border border-dark-800">
+                        <span class="text-[10px] text-slate-500 block uppercase font-semibold">Accessibilité</span>
+                        <span id="modalAccessBadge" class="text-xs font-bold text-emerald-400">3.5 / 5 (Moyenne)</span>
+                    </div>
+                    <div class="p-3 bg-dark-950 rounded-xl border border-dark-800">
+                        <span class="text-[10px] text-slate-500 block uppercase font-semibold">Indice Danger</span>
+                        <span id="modalDangerBadge" class="text-xs font-bold text-rose-400">Niveau 3 / 5</span>
+                    </div>
+                    <div class="p-3 bg-dark-950 rounded-xl border border-dark-800">
+                        <span class="text-[10px] text-slate-500 block uppercase font-semibold">Statut 2026</span>
+                        <span id="modalStatusBadge" class="text-xs font-bold text-amber-400">En Friche</span>
+                    </div>
+                    <div class="p-3 bg-dark-950 rounded-xl border border-dark-800">
+                        <span class="text-[10px] text-slate-500 block uppercase font-semibold">Époque / Année</span>
+                        <span id="modalYearBadge" class="text-xs font-bold text-indigo-400">1896 - 2011</span>
+                    </div>
+                </div>
+
+                <!-- GPS Actions -->
+                <div class="flex items-center justify-between p-3 bg-dark-950 rounded-xl border border-dark-800 flex-wrap gap-2">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-location-crosshairs text-orange-400"></i>
+                        <span id="modalGpsCoords" class="font-mono text-xs text-slate-200">48.0583° N, 7.0319° E</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="btnCopyGps" class="px-2.5 py-1 bg-dark-800 hover:bg-dark-700 text-white rounded text-[11px] border border-dark-700">
+                            <i class="fa-regular fa-copy mr-1"></i> Copier GPS
+                        </button>
+                        <a id="linkGoogleMaps" href="#" target="_blank" class="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 text-white rounded text-[11px] font-semibold">
+                            <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Google Maps
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Section Accès & Conseils Pratiques -->
+                <div class="space-y-2">
+                    <h3 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-shoe-prints text-emerald-400"></i> Accès & Conseils Pratiques d'Exploration
+                    </h3>
+                    <div class="p-3.5 bg-dark-950/80 rounded-xl border border-dark-800 space-y-2 text-slate-300 leading-relaxed">
+                        <p><strong class="text-white">Détails d'accès :</strong> <span id="modalAccessDetails"></span></p>
+                        <p><strong class="text-amber-400">Conseils d'équipement :</strong> <span id="modalAdvice"></span></p>
+                        <p><strong class="text-rose-400">Risques identifiés :</strong> <span id="modalDangerDetails"></span></p>
+                    </div>
+                </div>
+
+                <!-- Section Description Historique -->
+                <div class="space-y-2">
+                    <h3 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-book-open text-orange-400"></i> Contexte Historique & État des Lieux
+                    </h3>
+                    <p id="modalDescription" class="p-3.5 bg-dark-950/80 rounded-xl border border-dark-800 text-slate-300 leading-relaxed"></p>
+                </div>
+
+                <!-- Section Avis & Retours de la Communauté -->
+                <div class="space-y-3 pt-2">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-comments text-indigo-400"></i> Avis d'Explorateurs
+                        </h3>
+                        <button id="btnToggleReviewForm" class="text-[11px] text-orange-400 hover:underline">
+                            + Laisser un avis
+                        </button>
+                    </div>
+
+                    <!-- Review Form (Hidden by default) -->
+                    <form id="reviewForm" class="hidden p-3.5 bg-dark-950 rounded-xl border border-dark-800 space-y-2.5">
+                        <div class="grid grid-cols-2 gap-2">
+                            <input id="revAuthor" type="text" placeholder="Votre pseudonyme..." required class="bg-dark-900 border border-dark-800 rounded px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-orange-500">
+                            <select id="revRating" class="bg-dark-900 border border-dark-800 rounded px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-orange-500">
+                                <option value="20">20 / 20 (Exceptionnel)</option>
+                                <option value="18" selected>18 / 20 (Très recommandable)</option>
+                                <option value="15">15 / 20 (Intéressant)</option>
+                                <option value="12">12 / 20 (Moyen / Très dégradé)</option>
+                                <option value="8">8 / 20 (Décevant / Démoli)</option>
+                            </select>
+                        </div>
+                        <textarea id="revComment" rows="2" placeholder="Partagez vos conseils d'accès, dangers récents ou impressions..." required class="w-full bg-dark-900 border border-dark-800 rounded p-2 text-xs text-white focus:outline-none focus:border-orange-500"></textarea>
+                        <div class="flex justify-end gap-2">
+                            <button type="button" id="btnCancelReview" class="px-3 py-1 bg-dark-800 rounded text-slate-400">Annuler</button>
+                            <button type="submit" class="px-3 py-1 bg-orange-600 hover:bg-orange-500 text-white font-semibold rounded shadow">Publier l'avis</button>
+                        </div>
+                    </form>
+
+                    <!-- Reviews List -->
+                    <div id="modalReviewsList" class="space-y-2">
+                        <!-- Rempli par JavaScript -->
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Charte Urbex Modal -->
+    <div id="ethicsModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-dark-900 border border-dark-800 rounded-2xl w-full max-w-lg p-6 shadow-2xl space-y-4 text-xs text-slate-300">
+            <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-amber-400"></i> Règle d'Or de l'Urbex
+                </h3>
+                <button id="btnCloseEthics" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-base"></i></button>
+            </div>
+            <p class="leading-relaxed text-slate-200">
+                <strong>« Take nothing but pictures, leave nothing but footprints, kill nothing but time. »</strong>
+            </p>
+            <ul class="space-y-2 list-disc list-inside text-slate-300">
+                <li><strong>Ne forcez jamais d'accès :</strong> si c'est verrouillé, passez votre chemin.</li>
+                <li><strong>Zéro dégradation :</strong> ne volez aucun objet, ne cassez rien, aucun graffiti.</li>
+                <li><strong>Respect de la sécurité :</strong> portez un masque FFP3 (amiante, moisissures), chaussures montantes coquées et lampes fiables.</li>
+                <li><strong>Discrétion absolue :</strong> pas de rassemblements bruyants, respect du voisinage et de la faune sauvage (chauves-souris en hibernation).</li>
+            </ul>
+            <div class="pt-2 text-right">
+                <button id="btnAcceptEthics" class="px-4 py-2 bg-orange-600 hover:bg-orange-500 text-white font-semibold rounded-lg">Compris et approuvé</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Applicatif -->
+    <script>
+        let allSpots = [];
+        let map, markersLayer;
+        let selectedSpot = null;
+
+        const typologyIcons = {
+            'Industriel': { icon: 'fa-industry', color: '#f97316' },
+            'Sanatorium & Médical': { icon: 'fa-hospital', color: '#06b6d4' },
+            'Château & Manoir': { icon: 'fa-chess-rook', color: '#a855f7' },
+            'Militaire & Fort': { icon: 'fa-shield', color: '#ef4444' },
+            'Hôtel & Loisirs': { icon: 'fa-hotel', color: '#eab308' },
+            'Religieux': { icon: 'fa-church', color: '#10b981' },
+            'Automobile': { icon: 'fa-car', color: '#3b82f6' }
+        };
+
+        function initMap() {
+            map = L.map('map', { zoomControl: true }).setView([48.7, 6.2], 8);
+            
+            // Fond CartoDB Dark Matter
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; OpenStreetMap &copy; CARTO',
+                subdomains: 'abcd',
+                maxZoom: 19
+            }).addTo(map);
+
+            markersLayer = L.layerGroup().addTo(map);
+        }
+
+        async function loadSpots() {
+            try {
+                const res = await fetch('/api/spots');
+                const data = await res.json();
+                allSpots = data.spots || [];
+                renderFilteredSpots();
+            } catch (err) {
+                console.warn("Chargement direct depuis spots_database.json :", err);
+                const res = await fetch('spots_database.json');
+                allSpots = await res.json();
+                renderFilteredSpots();
+            }
+        }
+
+        function createCustomIcon(spot) {
+            const typ = typologyIcons[spot.typology] || { icon: 'fa-location-dot', color: '#f97316' };
+            return L.divIcon({
+                className: 'custom-urbex-icon',
+                html: `<div class="marker-pin" style="background-color: ${typ.color};">
+                         <span><i class="fa-solid ${typ.icon} text-white"></i></span>
+                       </div>`,
+                iconSize: [32, 32],
+                iconAnchor: [16, 32],
+                popupAnchor: [0, -32]
+            });
+        }
+
+        function renderFilteredSpots() {
+            const q = document.getElementById('searchInput').value.toLowerCase().trim();
+            const dept = document.getElementById('selectDept').value;
+            const typ = document.getElementById('selectTypology').value;
+            const minScore = parseFloat(document.getElementById('rangeScore').value);
+
+            const filtered = allSpots.filter(s => {
+                if (q) {
+                    const match = (s.name || '').toLowerCase().includes(q) ||
+                                  (s.code_name || '').toLowerCase().includes(q) ||
+                                  (s.city || '').toLowerCase().includes(q) ||
+                                  (s.description || '').toLowerCase().includes(q);
+                    if (!match) return false;
+                }
+                if (dept !== 'ALL' && s.department !== dept) return false;
+                if (typ !== 'ALL' && s.typology !== typ) return false;
+                if ((s.score_20 || 0) < minScore) return false;
+                return true;
+            });
+
+            // Update Map Markers
+            markersLayer.clearLayers();
+            filtered.forEach(s => {
+                const marker = L.marker([s.lat, s.lon], { icon: createCustomIcon(s) });
+                const popupContent = `
+                    <div class="text-xs space-y-1.5 p-1">
+                        <strong class="text-sm font-bold text-white block">${s.name}</strong>
+                        <span class="text-orange-400 font-semibold text-[11px]">${s.code_name} (${s.city})</span>
+                        <div class="flex items-center justify-between text-[11px] pt-1">
+                            <span class="text-amber-400 font-bold"><i class="fa-solid fa-star"></i> ${s.score_20}/20</span>
+                            <span class="text-slate-400">Accès: ${s.accessibility_score}/5</span>
+                        </div>
+                        <button onclick="openSpotModal('${s.id}')" class="w-full mt-2 py-1 bg-orange-600 hover:bg-orange-500 text-white rounded text-center font-semibold text-[11px] transition-colors">
+                            Voir la Fiche
+                        </button>
+                    </div>
+                `;
+                marker.bindPopup(popupContent);
+                markersLayer.addLayer(marker);
+            });
+
+            // Update Sidebar List
+            const listEl = document.getElementById('spotsList');
+            listEl.innerHTML = '';
+            document.getElementById('spotsCountLabel').textContent = `${filtered.length} spots`;
+
+            filtered.forEach(s => {
+                const card = document.createElement('div');
+                card.className = 'p-3 bg-dark-950 hover:bg-dark-800/80 border border-dark-800 rounded-xl cursor-pointer transition-all space-y-1.5';
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="truncate">
+                            <h4 class="text-xs font-bold text-white truncate">${s.name}</h4>
+                            <span class="text-[11px] text-orange-400 font-mono">${s.code_name}</span>
+                        </div>
+                        <div class="flex-shrink-0 text-amber-400 font-black text-xs">
+                            ${s.score_20} <span class="text-[10px] text-slate-500">/20</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px] text-slate-400">
+                        <span><i class="fa-solid fa-map-pin mr-1 text-slate-500"></i> ${s.city} (${s.department})</span>
+                        <span class="px-1.5 py-0.5 rounded bg-dark-900 border border-dark-800 text-slate-300">${s.typology}</span>
+                    </div>
+                `;
+                card.addEventListener('click', () => {
+                    map.setView([s.lat, s.lon], 13);
+                    openSpotModal(s.id);
+                });
+                listEl.appendChild(card);
+            });
+        }
+
+        window.openSpotModal = function(spotId) {
+            const spot = allSpots.find(s => s.id === spotId);
+            if (!spot) return;
+            selectedSpot = spot;
+
+            document.getElementById('modalTitle').textContent = spot.name;
+            document.getElementById('modalSubtitle').textContent = `${spot.code_name} • ${spot.city} (${spot.department_name} - ${spot.department})`;
+            document.getElementById('modalCategory').textContent = spot.typology;
+            document.getElementById('modalScore').textContent = spot.score_20;
+            document.getElementById('modalAccessBadge').textContent = `${spot.accessibility_score} / 5 (${spot.accessibility_score >= 4 ? 'Facile' : spot.accessibility_score >= 2.5 ? 'Moyen' : 'Difficile'})`;
+            document.getElementById('modalDangerBadge').textContent = `Niveau ${spot.danger_level} / 5`;
+            document.getElementById('modalStatusBadge').textContent = spot.status;
+            document.getElementById('modalYearBadge').textContent = spot.historical_year || 'XXe siècle';
+
+            document.getElementById('modalGpsCoords').textContent = `${spot.lat.toFixed(4)}° N, ${spot.lon.toFixed(4)}° E`;
+            document.getElementById('linkGoogleMaps').href = `https://www.google.com/maps/search/?api=1&query=${spot.lat},${spot.lon}`;
+
+            document.getElementById('modalAccessDetails').textContent = spot.accessibility_details;
+            document.getElementById('modalAdvice').textContent = spot.advice;
+            document.getElementById('modalDangerDetails').textContent = spot.danger_details;
+            document.getElementById('modalDescription').textContent = spot.description;
+
+            // Image
+            const imgUrl = (spot.photos && spot.photos.length > 0) ? spot.photos[0].url : 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80';
+            document.getElementById('modalCoverImg').src = imgUrl;
+
+            // Reviews
+            renderReviews(spot);
+
+            document.getElementById('reviewForm').classList.add('hidden');
+            document.getElementById('detailModal').classList.remove('hidden');
+        };
+
+        function renderReviews(spot) {
+            const list = document.getElementById('modalReviewsList');
+            list.innerHTML = '';
+            const revs = spot.reviews || [];
+            if (revs.length === 0) {
+                list.innerHTML = '<p class="text-slate-500 italic text-center py-2">Aucun avis d\'explorateur pour le moment.</p>';
+                return;
+            }
+
+            revs.forEach(r => {
+                const el = document.createElement('div');
+                el.className = 'p-3 bg-dark-950 rounded-xl border border-dark-800 space-y-1';
+                el.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-slate-200">${r.author}</span>
+                        <div class="flex items-center gap-1 text-amber-400 font-bold text-xs">
+                            <i class="fa-solid fa-star text-[10px]"></i> ${r.rating}/20
+                            <span class="text-[10px] text-slate-500 font-normal ml-1">${r.date}</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-xs">${r.comment}</p>
+                `;
+                list.appendChild(el);
+            });
+        }
+
+        // Listeners
+        document.getElementById('searchInput').addEventListener('input', renderFilteredSpots);
+        document.getElementById('selectDept').addEventListener('change', renderFilteredSpots);
+        document.getElementById('selectTypology').addEventListener('change', renderFilteredSpots);
+        document.getElementById('rangeScore').addEventListener('input', (e) => {
+            document.getElementById('lblMinScore').textContent = e.target.value;
+            renderFilteredSpots();
+        });
+
+        document.getElementById('btnRecenter').addEventListener('click', () => {
+            map.setView([48.7, 6.2], 8);
+        });
+
+        document.getElementById('btnCloseModal').addEventListener('click', () => {
+            document.getElementById('detailModal').classList.add('hidden');
+        });
+
+        document.getElementById('btnCopyGps').addEventListener('click', () => {
+            if (selectedSpot) {
+                navigator.clipboard.writeText(`${selectedSpot.lat}, ${selectedSpot.lon}`);
+                alert("Coordonnées GPS copiées dans le presse-papier !");
+            }
+        });
+
+        document.getElementById('btnToggleReviewForm').addEventListener('click', () => {
+            document.getElementById('reviewForm').classList.toggle('hidden');
+        });
+
+        document.getElementById('btnCancelReview').addEventListener('click', () => {
+            document.getElementById('reviewForm').classList.add('hidden');
+        });
+
+        document.getElementById('reviewForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!selectedSpot) return;
+
+            const author = document.getElementById('revAuthor').value;
+            const rating = parseFloat(document.getElementById('revRating').value);
+            const comment = document.getElementById('revComment').value;
+
+            try {
+                await fetch(`/api/spots/${selectedSpot.id}/review`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ author, rating, comment })
+                });
+            } catch (err) {
+                console.warn(err);
+            }
+
+            // Local push
+            if (!selectedSpot.reviews) selectedSpot.reviews = [];
+            selectedSpot.reviews.unshift({ author, rating, comment, date: "Aujourd'hui" });
+            renderReviews(selectedSpot);
+            document.getElementById('reviewForm').reset();
+            document.getElementById('reviewForm').classList.add('hidden');
+            alert("Avis ajouté avec succès !");
+        });
+
+        // Ethics Modal
+        document.getElementById('btnEthics').addEventListener('click', () => {
+            document.getElementById('ethicsModal').classList.remove('hidden');
+        });
+        document.getElementById('btnCloseEthics').addEventListener('click', () => {
+            document.getElementById('ethicsModal').classList.add('hidden');
+        });
+        document.getElementById('btnAcceptEthics').addEventListener('click', () => {
+            document.getElementById('ethicsModal').classList.add('hidden');
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initMap();
+            loadSpots();
+        });
+    </script>
+</body>
+</html>
