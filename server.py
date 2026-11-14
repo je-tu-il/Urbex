@@ -134,5 +134,5 @@ if __name__ == "__main__":
     socketserver.TCPServer.allow_reuse_address = True
     os.chdir(BASE_DIR)
     with socketserver.TCPServer(("", PORT), CustomHandler) as httpd:
-        print(f"[Urbex Grand Est] Serveur actif sur http://localhost:{PORT}")
+        print(f"[Urbex Grand Est] Serveur actif sur http://localhost:{PORT}", flush=True)
         httpd.serve_forever()

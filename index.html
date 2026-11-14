@@ -88,7 +88,7 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <h1 class="text-base sm:text-lg font-bold text-white tracking-tight">Atlas Urbex Grand Est</h1>
-                        <span id="spotsBadgeCount" class="px-2 py-0.5 text-xs font-semibold bg-orange-500/10 text-orange-400 border border-orange-500/30 rounded-full">29 spots vérifiés</span>
+                        <span id="spotsBadgeCount" class="px-2 py-0.5 text-xs font-semibold bg-orange-500/10 text-orange-400 border border-orange-500/30 rounded-full">59 spots vérifiés</span>
                         <span class="hidden sm:inline-flex px-2 py-0.5 text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded-full">✓ 100% Hors-Ligne & Libre</span>
                     </div>
                     <p class="text-xs text-slate-400">Cartographie précise OpenStreetMap • Fiches sécurité • Itinéraires GPS directs</p>
@@ -127,15 +127,16 @@
                         <label class="text-[11px] font-semibold text-slate-400 block mb-1">Département</label>
                         <select id="selectDept" class="w-full bg-dark-950 border border-dark-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-orange-500">
                             <option value="ALL">Tous les départements</option>
+                            <option value="08">08 - Ardennes</option>
+                            <option value="10">10 - Aube</option>
+                            <option value="51">51 - Marne</option>
+                            <option value="52">52 - Haute-Marne</option>
                             <option value="54">54 - Meurthe-et-Moselle</option>
+                            <option value="55">55 - Meuse</option>
                             <option value="57">57 - Moselle</option>
-                            <option value="88">88 - Vosges</option>
                             <option value="67">67 - Bas-Rhin</option>
                             <option value="68">68 - Haut-Rhin</option>
-                            <option value="51">51 - Marne</option>
-                            <option value="08">08 - Ardennes</option>
-                            <option value="55">55 - Meuse</option>
-                            <option value="52">52 - Haute-Marne</option>
+                            <option value="88">88 - Vosges</option>
                         </select>
                     </div>
 
@@ -176,7 +177,7 @@
             <div class="bg-dark-900 border border-dark-800 rounded-2xl p-3 shadow-xl flex-1 flex flex-col min-h-[350px] lg:max-h-[640px]">
                 <div class="flex items-center justify-between px-2 pb-2 border-b border-dark-800">
                     <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Lieux Répertoriés</span>
-                    <span id="spotsCountLabel" class="text-xs text-orange-400 font-mono font-bold">29 spots</span>
+                    <span id="spotsCountLabel" class="text-xs text-orange-400 font-mono font-bold">59 spots</span>
                 </div>
 
                 <div id="spotsList" class="flex-1 overflow-y-auto custom-scroll space-y-2 pt-2 pr-1">
@@ -205,7 +206,7 @@
                             🛰️ Satellite ESRI
                         </button>
                         <button id="btnLayerDark" class="px-2.5 py-1 rounded-md text-slate-300 hover:text-white transition-all">
-                            🌙 Sombre
+                            🌙 Sombre ESRI
                         </button>
                     </div>
 
@@ -444,11 +445,10 @@
                 })
             },
             dark: {
-                name: 'Sombre Carto',
-                layer: L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-                    attribution: '&copy; OSM &copy; CARTO',
-                    subdomains: 'abcd',
-                    maxZoom: 19
+                name: 'Sombre ESRI',
+                layer: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+                    attribution: '&copy; Esri &copy; OpenStreetMap contributors',
+                    maxZoom: 18
                 })
             }
         };
@@ -500,24 +500,35 @@
         }
 
         async function loadSpots() {
-            try {
-                const res = await fetch('/api/spots');
-                if (!res.ok) throw new Error("HTTP error " + res.status);
-                const data = await res.json();
-                allSpots = data.spots || [];
-            } catch (err) {
-                console.warn("API non joignable, tentative chargement spots_data.js / spots_database.json :", err);
+            if (window.location.protocol === 'file:' || !window.location.host) {
                 if (window.URBEX_SPOTS_DATA && Array.isArray(window.URBEX_SPOTS_DATA)) {
                     allSpots = window.URBEX_SPOTS_DATA;
-                } else {
-                    try {
-                        const res = await fetch('spots_database.json');
-                        allSpots = await res.json();
-                    } catch (e2) {
-                        console.error("Échec total chargement spots :", e2);
+                }
+            } else {
+                try {
+                    const res = await fetch('/api/spots');
+                    if (!res.ok) throw new Error("HTTP error " + res.status);
+                    const data = await res.json();
+                    allSpots = data.spots || [];
+                } catch (err) {
+                    console.warn("API non joignable, bascule sur les données intégrées :", err);
+                    if (window.URBEX_SPOTS_DATA && Array.isArray(window.URBEX_SPOTS_DATA)) {
+                        allSpots = window.URBEX_SPOTS_DATA;
+                    } else {
+                        try {
+                            const res = await fetch('spots_database.json');
+                            allSpots = await res.json();
+                        } catch (e2) {
+                            console.error("Échec total chargement spots :", e2);
+                        }
                     }
                 }
             }
+            const count = allSpots.length;
+            const badge = document.getElementById('spotsBadgeCount');
+            if (badge) badge.textContent = `${count} spots vérifiés`;
+            const label = document.getElementById('spotsCountLabel');
+            if (label) label.textContent = `${count} spots`;
             renderFilteredSpots();
         }
 
@@ -657,6 +668,7 @@
                 // Itinerary URLs
                 const googleMapsDir = `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`;
                 const appleMapsDir = `https://maps.apple.com/?daddr=${s.lat},${s.lon}&dirflg=d`;
+                const appleMapsDir = `https://maps.apple.com/?daddr=${s.lat},${s.lon}&dirflg=d`;
 
                 // Detailed Rich Popup Content
                 const popupContent = `
@@ -688,12 +700,15 @@
                                 ${s.description || ''}
                             </p>
 
-                            <div class="grid grid-cols-2 gap-1.5 pt-1">
-                                <button onclick="openSpotModal('${s.id}')" class="py-1.5 px-2 bg-orange-600 hover:bg-orange-500 text-white rounded-lg text-center font-bold text-[11px] shadow transition-colors flex items-center justify-center gap-1">
+                            <div class="grid grid-cols-3 gap-1 pt-1">
+                                <button onclick="openSpotModal('${s.id}')" class="py-1.5 px-1 bg-orange-600 hover:bg-orange-500 text-white rounded-lg text-center font-bold text-[10px] shadow transition-colors flex items-center justify-center gap-1">
                                     <i class="fa-solid fa-book-open"></i> Fiche
                                 </button>
-                                <a href="${googleMapsDir}" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-center font-bold text-[11px] shadow transition-colors flex items-center justify-center gap-1" title="Lancer le guidage Google Maps">
-                                    <i class="fa-solid fa-route"></i> Itinéraire
+                                <a href="${googleMapsDir}" target="_blank" rel="noopener noreferrer" class="py-1.5 px-1 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-center font-bold text-[10px] shadow transition-colors flex items-center justify-center gap-1" title="Itinéraire Google Maps">
+                                    <i class="fa-brands fa-google"></i> Maps
+                                </a>
+                                <a href="${appleMapsDir}" target="_blank" rel="noopener noreferrer" class="py-1.5 px-1 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-center font-bold text-[10px] shadow transition-colors flex items-center justify-center gap-1" title="Itinéraire Apple Plans">
+                                    <i class="fa-brands fa-apple"></i> Plans
                                 </a>
                             </div>
                         </div>
@@ -718,6 +733,7 @@
                     : '';
 
                 const googleMapsDir = `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`;
+                const appleMapsDir = `https://maps.apple.com/?daddr=${s.lat},${s.lon}&dirflg=d`;
 
                 card.innerHTML = `
                     <div class="flex items-start gap-2.5">
@@ -738,11 +754,14 @@
                     </div>
                     <div class="flex items-center justify-between pt-1 border-t border-dark-800/60 text-[10px]">
                         <span class="px-1.5 py-0.5 rounded bg-dark-900 border border-dark-800 text-slate-300">${s.typology}</span>
-                        <div class="flex items-center gap-1.5">
-                            <a href="${googleMapsDir}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-blue-600/20 hover:bg-blue-600/40 text-blue-400 border border-blue-500/30 transition-colors flex items-center gap-1" onclick="event.stopPropagation();">
-                                <i class="fa-solid fa-route"></i> Itinéraire
+                        <div class="flex items-center gap-1">
+                            <a href="${googleMapsDir}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-blue-600/20 hover:bg-blue-600/40 text-blue-400 border border-blue-500/30 transition-colors flex items-center gap-1" title="Itinéraire Google Maps" onclick="event.stopPropagation();">
+                                <i class="fa-brands fa-google"></i> Itinéraire
                             </a>
-                            <span class="text-slate-500">Danger ${s.danger_level}/5</span>
+                            <a href="${appleMapsDir}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors flex items-center gap-1" title="Itinéraire Apple Plans" onclick="event.stopPropagation();">
+                                <i class="fa-brands fa-apple"></i>
+                            </a>
+                            <span class="text-slate-500 ml-1">Danger ${s.danger_level}/5</span>
                         </div>
                     </div>
                 `;

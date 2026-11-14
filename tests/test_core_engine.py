@@ -5,11 +5,19 @@ import core_engine
 class TestUrbexEngine(unittest.TestCase):
     def test_load_spots(self):
         spots = core_engine.load_spots()
-        self.assertGreaterEqual(len(spots), 15)
+        self.assertEqual(len(spots), 59)
         self.assertIn("name", spots[0])
         self.assertIn("score_20", spots[0])
         self.assertIn("lat", spots[0])
         self.assertIn("lon", spots[0])
+        self.assertTrue(all(47.0 <= s["lat"] <= 51.0 for s in spots))
+        self.assertTrue(all(3.0 <= s["lon"] <= 9.0 for s in spots))
+
+    def test_all_grand_est_departments_represented(self):
+        spots = core_engine.load_spots()
+        depts = {s["department"] for s in spots}
+        expected_depts = {"08", "10", "51", "52", "54", "55", "57", "67", "68", "88"}
+        self.assertEqual(depts, expected_depts)
 
     def test_haversine_distance(self):
         # Florange (49.3247, 6.0842) to Metz (49.1193, 6.1757) ~ 24 km

@@ -1008,5 +1008,995 @@
         "comment": "L'échelle des installations souterraines dépasse l'imagination."
       }
     ]
+  },
+  {
+    "id": "spot-030",
+    "name": "Le Restaurant Étoilé",
+    "code_name": "« Spot Ref 54-01 »",
+    "typology": "Hôtel & Loisirs",
+    "department": "54",
+    "city": "Périphérie de Nancy",
+    "lat": 48.6921,
+    "lon": 6.1844,
+    "access_score": 3.0,
+    "danger_level": 3,
+    "score_20": 14.5,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "Ancien établissement gastronomique de prestige aujourd'hui déserté, conservant sa vaste salle de restauration, son comptoir d'accueil et ses cuisines professionnelles figées. Marqué par l'humidité et situé à proximité immédiate de zones habitées, il exige une grande discrétion lors des repérages35.",
+    "access_details": "Accès discret depuis les voies communales de Périphérie de Nancy. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+        "caption": "Le Restaurant Étoilé (Périphérie de Nancy)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 14.5,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-031",
+    "name": "Le Manoir Gothique & Hôtel Particulier",
+    "code_name": "« Spot Ref 54-02 »",
+    "typology": "Château & Manoir",
+    "department": "54",
+    "city": "Lunéville et environs",
+    "lat": 48.5908,
+    "lon": 6.4917,
+    "access_score": 3.0,
+    "danger_level": 2,
+    "score_20": 15.3,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "Le Manoir Gothique se distingue par sa façade ornée d'arcs brisés, ses hautes fenêtres élancées et ses salons aux boiseries sombres abritant encore du mobilier. En centre-ville de Lunéville, l'Hôtel Particulier et le secteur du Château de la Favorite offrent d'élégants escaliers et volumes nobles marqués par l'humidité26.",
+    "access_details": "Accès discret depuis les voies communales de Lunéville et environs. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80",
+        "caption": "Le Manoir Gothique & Hôtel Particulier (Lunéville et environs)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 15.3,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-032",
+    "name": "L'Église Trinity & Théâtre de Longwy",
+    "code_name": "« Spot Ref 54-03 »",
+    "typology": "Religieux",
+    "department": "54",
+    "city": "Longwy et agglomération",
+    "lat": 49.5203,
+    "lon": 5.7628,
+    "access_score": 3.0,
+    "danger_level": 2,
+    "score_20": 16.1,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "L'Église Trinity séduit par sa nef en pierre, son autel simple et ses vitraux partiellement brisés, mais sa toiture et ses murs fissurés présentent des risques d'effondrement. Dans le même bassin, l'ancien théâtre abandonné de Longwy témoigne de la richesse culturelle passée de la cité sidérurgique5.",
+    "access_details": "Accès discret depuis les voies communales de Longwy et agglomération. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1548625361-195fe57877e1?auto=format&fit=crop&w=800&q=80",
+        "caption": "L'Église Trinity & Théâtre de Longwy (Longwy et agglomération)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 16.1,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-033",
+    "name": "Friches Sidérurgiques du Pays-Haut",
+    "code_name": "« Spot Ref 54-04 »",
+    "typology": "Hôtel & Loisirs",
+    "department": "54",
+    "city": "Longwy",
+    "lat": 49.5312,
+    "lon": 5.7891,
+    "access_score": 3.0,
+    "danger_level": 3,
+    "score_20": 16.9,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "Ce secteur regroupe les anciennes emprises métallurgiques et les Grands Bureaux des Aciéries de Longwy, l'usine et le « Château Noname » de Longlaville, un hôtel abandonné à Mont-Saint-Martin ainsi que des bâtiments délaissés à Tiercelet. De nombreuses parcelles sont aujourd'hui surveillées ou en cours de dépollution26.",
+    "access_details": "Accès discret depuis les voies communales de Longwy. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+        "caption": "Friches Sidérurgiques du Pays-Haut (Longwy)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 16.9,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-034",
+    "name": "Le Laboratoire H",
+    "code_name": "« Spot Ref 54-05 »",
+    "typology": "Industriel",
+    "department": "54",
+    "city": "Secteur de Briey",
+    "lat": 49.2483,
+    "lon": 5.9372,
+    "access_score": 3.0,
+    "danger_level": 4,
+    "score_20": 17.7,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "Ancien bâtiment technique et scientifique désaffecté qui attire les explorateurs pour ses salles d'expérimentation, ses petites zones de stockage et ses bureaux figés dans le temps. Accessible par une fenêtre, le site présente des équipements de laboratoire largement détériorés35.",
+    "access_details": "Accès discret depuis les voies communales de Secteur de Briey. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+        "caption": "Le Laboratoire H (Secteur de Briey)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 17.7,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-035",
+    "name": "Bassin de l'Orne & Mines du Pays-Haut",
+    "code_name": "« Spot Ref 54-06 »",
+    "typology": "Industriel",
+    "department": "54",
+    "city": "Auboué",
+    "lat": 49.2131,
+    "lon": 5.9764,
+    "access_score": 3.0,
+    "danger_level": 4,
+    "score_20": 14.5,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "La commune d'Auboué abrite à la fois une ancienne usine désaffectée et un cinéma abandonné très recherché. Plus au nord, les relevés signalent la mine de fer abandonnée de Bazailles, l'ancienne filature/usine de Pierrepont au fond d'un vallon, un bâtiment à Beuveille et une maison délaissée à Batilly26.",
+    "access_details": "Accès discret depuis les voies communales de Auboué. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+        "caption": "Bassin de l'Orne & Mines du Pays-Haut (Auboué)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 14.5,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-036",
+    "name": "Le Château Belle-Source & Secteur Toulois",
+    "code_name": "« Spot Ref 54-07 »",
+    "typology": "Château & Manoir",
+    "department": "54",
+    "city": "Toul",
+    "lat": 48.6753,
+    "lon": 5.8911,
+    "access_score": 3.0,
+    "danger_level": 2,
+    "score_20": 15.3,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "Le Château Belle-Source vers Toul offre une façade en pierre claire et de vastes salons dont certaines zones sont effondrées. Le secteur toulois concentre également les ruines et souterrains calcaires de Pierre-la-Treiche, des sites militaires à Écrouves, Villey-le-Sec et Villey-Saint-Étienne, une villa à Foug, une cabane à Lucey et des maisons à Uruffe (54112) et Chambley-Bussières (54890)26.",
+    "access_details": "Accès discret depuis les voies communales de Toul. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80",
+        "caption": "Le Château Belle-Source & Secteur Toulois (Toul)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 15.3,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-037",
+    "name": "Cristalleries de Baccarat",
+    "code_name": "« Spot Ref 54-08 »",
+    "typology": "Industriel",
+    "department": "54",
+    "city": "Baccarat",
+    "lat": 48.4489,
+    "lon": 6.7419,
+    "access_score": 3.0,
+    "danger_level": 4,
+    "score_20": 16.1,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "Certaines ailes et installations anciennes liées à la célèbre Cristallerie Royale fondée au XVIIe siècle demeurent en friche partielle avec des équipements industriels d'époque. Situé sur une emprise privée active, ce patrimoine verrier nécessite une vérification stricte des conditions d'accès2.",
+    "access_details": "Accès discret depuis les voies communales de Baccarat. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+        "caption": "Cristalleries de Baccarat (Baccarat)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 16.1,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-038",
+    "name": "Axe Nancy - Frouard - Pont-à-Mousson",
+    "code_name": "« Spot Ref 54-09 »",
+    "typology": "Militaire & Fort",
+    "department": "54",
+    "city": "Nancy",
+    "lat": 48.7561,
+    "lon": 6.1342,
+    "access_score": 3.0,
+    "danger_level": 4,
+    "score_20": 16.9,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "L'agglomération nancéienne compte l'ancienne Faculté de Pharmacie, un hôpital désaffecté, l'église Notre-Dame-de-Grâce et les carrières de Laxou. En remontant la Moselle, on recense la base militaire et le Château Bas de Champigneulles, le « Sanctuaire oublié » de Frouard, l'usine de Dieulouard, la piscine de Blénod et le « Manoir des Oubliés » à Pont-à-Mousson2.",
+    "access_details": "Accès discret depuis les voies communales de Nancy. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80",
+        "caption": "Axe Nancy - Frouard - Pont-à-Mousson (Nancy)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 16.9,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-039",
+    "name": "Caserne Desvallières & Friches de Metz",
+    "code_name": "« Spot Ref 57-10 »",
+    "typology": "Sanatorium & Médical",
+    "department": "57",
+    "city": "Metz",
+    "lat": 49.1256,
+    "lon": 6.1528,
+    "access_score": 3.0,
+    "danger_level": 3,
+    "score_20": 17.7,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "Dans le quartier de Devant-les-Ponts, la Caserne Desvallières conserve des hangars militaires et des bureaux jonchés de documents anciens à côté de secteurs en réhabilitation. L'agglomération messine compte aussi « l'Asile de la Chapelle », l'ancienne Brasserie Amos (1868, reconvertie), un cinéma abandonné (57050), un entrepôt et le Château de Borny (57070)7.",
+    "access_details": "Accès discret depuis les voies communales de Metz. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80",
+        "caption": "Caserne Desvallières & Friches de Metz (Metz)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 17.7,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-040",
+    "name": "Château de la Solitude, Fabert & Chahury",
+    "code_name": "« Spot Ref 57-11 »",
+    "typology": "Château & Manoir",
+    "department": "57",
+    "city": "Moulins-lès-Metz",
+    "lat": 49.1069,
+    "lon": 6.1089,
+    "access_score": 3.0,
+    "danger_level": 2,
+    "score_20": 14.5,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "Le « Château de la Solitude » autour de Metz offre une ruine poétique au toit effondré envahie par le lierre. À l'ouest de la métropole, les explorateurs ciblent le Château Fabert et l'entrepôt d'Augny à Moulins-lès-Metz, le Château Chahury à Châtel-Saint-Germain, une bâtisse près de l'aqueduc d'Ars-sur-Moselle et une maison à Rezonville-Vionville5.",
+    "access_details": "Accès discret depuis les voies communales de Moulins-lès-Metz. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80",
+        "caption": "Château de la Solitude, Fabert & Chahury (Moulins-lès-Metz)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 14.5,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-041",
+    "name": "Cimenteries de Rombas et d'Héming",
+    "code_name": "« Spot Ref 57-12 »",
+    "typology": "Industriel",
+    "department": "57",
+    "city": "Rombas",
+    "lat": 49.2514,
+    "lon": 6.0947,
+    "access_score": 3.0,
+    "danger_level": 4,
+    "score_20": 15.3,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "La cimenterie abandonnée de Rombas (vallée de l'Orne) et l'ancienne cimenterie d'Héming (près de Sarrebourg) constituent deux friches minérales monumentales. Leurs silos en béton, leurs fours rotatifs et leurs ateliers poussiéreux témoignent de la reconversion des laitiers de hauts fourneaux et du calcaire lorrain7.",
+    "access_details": "Accès discret depuis les voies communales de Rombas. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+        "caption": "Cimenteries de Rombas et d'Héming (Rombas)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 15.3,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-042",
+    "name": "Vallée de la Fensch, de l'Orne & Thionvillois",
+    "code_name": "« Spot Ref 57-13 »",
+    "typology": "Hôtel & Loisirs",
+    "department": "57",
+    "city": "Thionville",
+    "lat": 49.3589,
+    "lon": 6.1689,
+    "access_score": 3.0,
+    "danger_level": 3,
+    "score_20": 16.1,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "Autour de Thionville (où sont répertoriés l'école abandonnée Saint-Luc et plusieurs immeubles vacants), la vallée conserve des friches sidérurgiques et ferroviaires à Knutange, Moyeuvre-Grande, Vitry-sur-Orne et Sainte-Marie-aux-Chênes, des galeries minières à Neufchef, ainsi qu'une boîte de nuit abandonnée à Uckange7.",
+    "access_details": "Accès discret depuis les voies communales de Thionville. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+        "caption": "Vallée de la Fensch, de l'Orne & Thionvillois (Thionville)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 16.1,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-043",
+    "name": "Châteaux et Églises du Pays Messin et de Moselle-Est",
+    "code_name": "« Spot Ref 57-14 »",
+    "typology": "Château & Manoir",
+    "department": "57",
+    "city": "Ottange",
+    "lat": 49.4447,
+    "lon": 6.0189,
+    "access_score": 3.0,
+    "danger_level": 2,
+    "score_20": 16.9,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "Le patrimoine rural mosellan inclut les châteaux abandonnés d'Ottange (à la frontière luxembourgeoise), de Glatigny et de Lutzelbourg, ainsi que les églises délaissées de Coincy et d'Hombourg-Budange. Dans le pays de Bitche, le catalogue signale « l'Appartement de Bartek », tandis que Forbach, Saint-Avold et Sarreguemines offrent des friches ferroviaires et faïencières7.",
+    "access_details": "Accès discret depuis les voies communales de Ottange. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80",
+        "caption": "Châteaux et Églises du Pays Messin et de Moselle-Est (Ottange)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 16.9,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-044",
+    "name": "Fort de la Grande Guerre & Hôtel Figaro",
+    "code_name": "« Spot Ref 88-15 »",
+    "typology": "Militaire & Fort",
+    "department": "88",
+    "city": "Secteur d'Épinal / Golbey",
+    "lat": 48.1744,
+    "lon": 6.4497,
+    "access_score": 3.0,
+    "danger_level": 4,
+    "score_20": 17.7,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "Dissimulé en forêt près d'Épinal, ce fort de la Première Guerre mondiale (conçu pour 150 hommes et des pièces d'artillerie) appartient à une commune qui en interdit l'accès, mais ses galeries servent de terrain aux graffeurs et joueurs de paintball. Le secteur spinalien compte également l'ancien « Hôtel Figaro » et des friches à Golbey16.",
+    "access_details": "Accès discret depuis les voies communales de Secteur d'Épinal / Golbey. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80",
+        "caption": "Fort de la Grande Guerre & Hôtel Figaro (Secteur d'Épinal / Golbey)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 17.7,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-045",
+    "name": "Manoir Hercule, Laval-sur-Vologne & Station de Ski",
+    "code_name": "« Spot Ref 88-16 »",
+    "typology": "Château & Manoir",
+    "department": "88",
+    "city": "Saint-Dié-des-Vosges",
+    "lat": 48.2858,
+    "lon": 6.9497,
+    "access_score": 3.0,
+    "danger_level": 2,
+    "score_20": 14.5,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "Les environs de Saint-Dié-des-Vosges abritent le « Manoir Hercule » ainsi qu'une maison abandonnée à Sainte-Marguerite, tandis qu'une ancienne station de ski désaffectée subsiste près de Gérardmer. Dans la vallée de la Vologne, on relève un manoir abandonné à Laval-sur-Vologne et une ferme délaissée à Fontenay16.",
+    "access_details": "Accès discret depuis les voies communales de Saint-Dié-des-Vosges. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80",
+        "caption": "Manoir Hercule, Laval-sur-Vologne & Station de Ski (Saint-Dié-des-Vosges)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 14.5,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-046",
+    "name": "Vallée du Rabodeau & Clairefontaine",
+    "code_name": "« Spot Ref 88-17 »",
+    "typology": "Hôtel & Loisirs",
+    "department": "88",
+    "city": "Moyenmoutier",
+    "lat": 48.3842,
+    "lon": 6.9136,
+    "access_score": 3.0,
+    "danger_level": 3,
+    "score_20": 15.3,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "Ancien cœur de l'industrie textile et papetière vosgienne, Étival-Clairefontaine conserve un grand bâtiment industriel abandonné ainsi qu'un hôtel fermé. La commune voisine de Moyenmoutier compte plusieurs maisons et bâtiments en friche, tandis qu'un bar abandonné est répertorié dans le village du Mont16.",
+    "access_details": "Accès discret depuis les voies communales de Moyenmoutier. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+        "caption": "Vallée du Rabodeau & Clairefontaine (Moyenmoutier)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 15.3,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-047",
+    "name": "Ouest Vosgien : Neufchâteau, Châtenois & Les Thons",
+    "code_name": "« Spot Ref 88-18 »",
+    "typology": "Château & Manoir",
+    "department": "88",
+    "city": "Neufchâteau",
+    "lat": 48.3553,
+    "lon": 5.6961,
+    "access_score": 3.0,
+    "danger_level": 2,
+    "score_20": 16.1,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "La plaine des Vosges recèle l'ancien Hôpital du Saint-Esprit à Neufchâteau (ainsi qu'un spot à Mont-lès-Neufchâteau), l'église de l'ancien couvent des Cordeliers aux Thons (soutenue par la Mission Bern), un atelier d'art abandonné à Rozières-sur-Mouzon, un garage à Châtenois, un château et une maison à Saint-Prancher, et une maison à Remoncourt (88800)16.",
+    "access_details": "Accès discret depuis les voies communales de Neufchâteau. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80",
+        "caption": "Ouest Vosgien : Neufchâteau, Châtenois & Les Thons (Neufchâteau)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 16.1,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-048",
+    "name": "Haute Vallée de la Moselle : Remiremont & Le Ménil",
+    "code_name": "« Spot Ref 88-19 »",
+    "typology": "Château & Manoir",
+    "department": "88",
+    "city": "Remiremont",
+    "lat": 48.0167,
+    "lon": 6.5986,
+    "access_score": 3.0,
+    "danger_level": 2,
+    "score_20": 16.9,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "Autour de Remiremont, les explorateurs documentent un hôtel abandonné à Saint-Nabord et diverses friches textiles ou hospitalières urbaines. Plus haut dans le massif, on trouve la « Maison-Maugis » au Ménil ainsi qu'un hangar industriel abandonné (« Noname ») à Saint-Maurice-sur-Moselle en complément du Relais des Ballons16.",
+    "access_details": "Accès discret depuis les voies communales de Remiremont. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80",
+        "caption": "Haute Vallée de la Moselle : Remiremont & Le Ménil (Remiremont)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 16.9,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-049",
+    "name": "Tannerie d'Oberhoffen & Usine Militaire de Saverne",
+    "code_name": "« Spot Ref 67-20 »",
+    "typology": "Militaire & Fort",
+    "department": "67",
+    "city": "Oberhoffen-sur-Moder",
+    "lat": 48.7844,
+    "lon": 7.8639,
+    "access_score": 3.0,
+    "danger_level": 4,
+    "score_20": 17.7,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "La tannerie d'Oberhoffen-sur-Moder aligne d'immenses salles de production et des fosses de traitement du cuir où subsistent des résidus chimiques toxiques imposant le port d'un masque. Vers Saverne, l'Usine Militaire offre de vastes halles en béton et des quais de chargement plongés dans une résonance glaciale, non loin d'un bâtiment délaissé à Romanswiller (67310)4.",
+    "access_details": "Accès discret depuis les voies communales de Oberhoffen-sur-Moder. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80",
+        "caption": "Tannerie d'Oberhoffen & Usine Militaire de Saverne (Oberhoffen-sur-Moder)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 17.7,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-050",
+    "name": "Base de Schirmeck, Tunnels & Entrepôt des Douanes",
+    "code_name": "« Spot Ref 67-21 »",
+    "typology": "Militaire & Fort",
+    "department": "67",
+    "city": "Schirmeck",
+    "lat": 48.4908,
+    "lon": 7.2189,
+    "access_score": 3.0,
+    "danger_level": 4,
+    "score_20": 14.5,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "La base militaire de Schirmeck (et l'auberge abandonnée voisine de Saint-Blaise-la-Roche, 67420) côtoie à Strasbourg les « Tunnels de l'Armée » et l'immense « Entrepôt des Douanes » près du Rhin, devenu une galerie européenne de street-art. Des usines et maisons abandonnées subsistent également à Schiltigheim (Usine Kirn), Bischheim, Lingolsheim, Ittenheim et Illkirch-Graffenstaden4.",
+    "access_details": "Accès discret depuis les voies communales de Schirmeck. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80",
+        "caption": "Base de Schirmeck, Tunnels & Entrepôt des Douanes (Schirmeck)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 14.5,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-051",
+    "name": "Manoir Bach, Château Fontaine & Centre Médical",
+    "code_name": "« Spot Ref 67-22 »",
+    "typology": "Château & Manoir",
+    "department": "67",
+    "city": "Haguenau",
+    "lat": 48.8156,
+    "lon": 7.7892,
+    "access_score": 3.0,
+    "danger_level": 2,
+    "score_20": 15.3,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "Le « Manoir Bach » vers Haguenau et le « Château Fontaine » à tourelles vers Obernai (ainsi que le château d'Ottrott) représentent le patrimoine résidentiel délaissé du Bas-Rhin. À Sélestat, un ancien Centre Médical aux longs couloirs carrelés côtoie deux usines et une grange abandonnées4.",
+    "access_details": "Accès discret depuis les voies communales de Haguenau. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80",
+        "caption": "Manoir Bach, Château Fontaine & Centre Médical (Haguenau)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 15.3,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-052",
+    "name": "Carreau Rodolphe (MDPA) & Friches Textiles du Haut-Rhin",
+    "code_name": "« Spot Ref 67-23 »",
+    "typology": "Industriel",
+    "department": "67",
+    "city": "Pulversheim",
+    "lat": 47.8833,
+    "lon": 7.2989,
+    "access_score": 3.0,
+    "danger_level": 4,
+    "score_20": 16.1,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "À Pulversheim et Wittelsheim, les anciens carreaux des Mines de Potasse d'Alsace (dont le Carreau Rodolphe, en partie sauvegardé) côtoient des bâtiments miniers en friche. Dans les vallées vosgiennes, les usines de Steinbach, Cernay, Buhl, Turckheim, Stosswihr et Sainte-Marie-aux-Mines (ainsi que des spots à Burnhaupt-le-Bas, Fréland, Wasserbourg et Saint-Louis) alignent verrières et ateliers désaffectés22.",
+    "access_details": "Accès discret depuis les voies communales de Pulversheim. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+        "caption": "Carreau Rodolphe (MDPA) & Friches Textiles du Haut-Rhin (Pulversheim)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 16.1,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-053",
+    "name": "Clinique des Sources, Sanatoriums & Manoirs Alsaciens",
+    "code_name": "« Spot Ref 67-24 »",
+    "typology": "Château & Manoir",
+    "department": "67",
+    "city": "Munster",
+    "lat": 48.0411,
+    "lon": 7.1367,
+    "access_score": 3.0,
+    "danger_level": 2,
+    "score_20": 16.9,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "Le patrimoine médical haut-rhinois comprend la « Clinique des Sources », le sanatorium de Munster, le « Sanatorium de la Police » et « l'Asile des Sœurs ». Côté demeures et hôtels, on recense le « Manoir de la Mère Rouge », le « Manoir du Sorcier » (Colmar), le « Château Lumière » (Mulhouse), le Château du Bois-Fleuri (Guebwiller), la « Maison du Pianiste », le couvent de Kaysersberg, l'hôtel Pairis à Orbey et l'hôtel hanté de la RD83 près de Saint-Hippolyte13.",
+    "access_details": "Accès discret depuis les voies communales de Munster. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80",
+        "caption": "Clinique des Sources, Sanatoriums & Manoirs Alsaciens (Munster)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 16.9,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-054",
+    "name": "Cimetière de Trains de Verdun & Châteaux du Verdunois",
+    "code_name": "« Spot Ref 55-25 »",
+    "typology": "Château & Manoir",
+    "department": "55",
+    "city": "Verdun",
+    "lat": 49.1628,
+    "lon": 5.3872,
+    "access_score": 3.0,
+    "danger_level": 2,
+    "score_20": 17.7,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "Près de Verdun, un alignement de locomotives et wagons rouillés dort sur des voies ferrées mortes, tandis que Belleville et Forges-sur-Meuse abritent le Château de Vigneau et un second château abandonné (complétés par des maisons à Étain, Belrupt-en-Verdunois, Dommary-Baroncourt et Chauvency-le-Château). Les explorateurs distinguent ces friches des sites sacrés de la Zone Rouge de 1916 (Fort de Vaux, Douaumont, Fleury) où l'urbex sauvage est proscrit37.",
+    "access_details": "Accès discret depuis les voies communales de Verdun. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80",
+        "caption": "Cimetière de Trains de Verdun & Châteaux du Verdunois (Verdun)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 17.7,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-055",
+    "name": "Manoir 1939, Usine Textile de l'Ornain & Carrières",
+    "code_name": "« Spot Ref 55-26 »",
+    "typology": "Château & Manoir",
+    "department": "55",
+    "city": "Bar-le-Duc",
+    "lat": 48.7733,
+    "lon": 5.1611,
+    "access_score": 3.0,
+    "danger_level": 2,
+    "score_20": 14.5,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "Autour de Bar-le-Duc, le « Manoir 1939 » offre un intérieur bourgeois figé à la veille de la Seconde Guerre mondiale, tandis que la vallée de l'Ornain aligne une ancienne filature à sheds, une blanchisserie à L'Isle-en-Rigault et des bureaux d'usine à Tronville-en-Barrois, Velaines et Ligny-en-Barrois. Plus au sud et à l'est, on note les carrières d'Euville, l'abbaye de Vigneulles-lès-Hattonchâtel, le manoir de Gondrecourt-le-Château et des maisons à Bonnet, Géville, Saint-Joire et Demange-Baudignécourt37.",
+    "access_details": "Accès discret depuis les voies communales de Bar-le-Duc. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80",
+        "caption": "Manoir 1939, Usine Textile de l'Ornain & Carrières (Bar-le-Duc)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 14.5,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-056",
+    "name": "Ardoisières de Fumay, Château de la Rose & Manoir Henry",
+    "code_name": "« Spot Ref 08-27 »",
+    "typology": "Château & Manoir",
+    "department": "08",
+    "city": "Fumay",
+    "lat": 49.9933,
+    "lon": 4.6869,
+    "access_score": 3.0,
+    "danger_level": 2,
+    "score_20": 15.3,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "À Fumay, les bâtiments de surface et terrils de schiste violet témoignent de l'industrie ardoisière (les galeries noyées étant mortelles). Le département compte également le « Château de la Rose » et un immeuble abandonné à Sedan, le « Manoir Henry » vers Charleville, le château de Wasigny, une villa à Viel-Saint-Remy, les anciennes forges de Nouzonville, Bogny-sur-Meuse et Flize, ainsi que du rurex à Buzancy, Fligny, Rocroi, Tremblois-lès-Rocroi, Marby, Liart et Vendresse40.",
+    "access_details": "Accès discret depuis les voies communales de Fumay. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80",
+        "caption": "Ardoisières de Fumay, Château de la Rose & Manoir Henry (Fumay)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 15.3,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-057",
+    "name": "Maison de Retraite de Reims, Brasserie & Manoirs Viticoles",
+    "code_name": "« Spot Ref 51-28 »",
+    "typology": "Château & Manoir",
+    "department": "51",
+    "city": "Reims",
+    "lat": 49.2583,
+    "lon": 4.0317,
+    "access_score": 3.0,
+    "danger_level": 2,
+    "score_20": 16.1,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "Reims concentre une maison de retraite abandonnée aux chambres figées, de vastes moulins, des entrepôts vers Taissy (51500) et une ancienne brasserie industrielle aux cuves rouillées. Le reste du département offre le vieux manoir de Châlons-en-Champagne, le château de Mardeuil et des cuveries près d'Épernay, le château de Lignon, deux usines en bordure de forêt à Vitry-le-François ainsi que des bâtisses à Bagneux, Courlandon et Heiltz-l'Évêque10.",
+    "access_details": "Accès discret depuis les voies communales de Reims. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80",
+        "caption": "Maison de Retraite de Reims, Brasserie & Manoirs Viticoles (Reims)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 16.1,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-058",
+    "name": "Bonneteries de Troyes, Château du Loup & Restaurant Grill",
+    "code_name": "« Spot Ref 10-29 »",
+    "typology": "Château & Manoir",
+    "department": "10",
+    "city": "Troyes",
+    "lat": 48.2975,
+    "lon": 4.0744,
+    "access_score": 3.0,
+    "danger_level": 2,
+    "score_20": 16.9,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "L'agglomération troyenne se caractérise par ses bonneteries en briques à sheds abritant parfois d'anciennes machines à tricoter, un aérodrome déserté et le « Château du Loup » au grand escalier d'apparat. On recense aussi le « Manoir des Clefs » vers Romilly, le « Restaurant Grill Abandonné » sur la D619 à Vendeuvre-sur-Barse, l'École Danton à Brienne, l'usine de Torcy-le-Grand, une villa à Villenauxe-la-Grande et des bâtisses à Polisot, Bar-sur-Aube, Les Riceys, Ville-sur-Arce, Ferreux-Quincey, Plancy-l'Abbaye, Cunfin et Saint-Christophe-Dodinicourt2.",
+    "access_details": "Accès discret depuis les voies communales de Troyes. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80",
+        "caption": "Bonneteries de Troyes, Château du Loup & Restaurant Grill (Troyes)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 16.9,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
+  },
+  {
+    "id": "spot-059",
+    "name": "Château de la Motte, Villa Gwen, Hôtel Lune & Scierie",
+    "code_name": "« Spot Ref 52-30 »",
+    "typology": "Château & Manoir",
+    "department": "52",
+    "city": "Chaumont",
+    "lat": 48.1128,
+    "lon": 5.1389,
+    "access_score": 3.0,
+    "danger_level": 2,
+    "score_20": 17.7,
+    "status_2026": "En Friche / Préservé",
+    "historical_period": "XIXe - XXe siècle",
+    "description": "Autour de Chaumont se trouvent « l'Hôtel Lune » et « l'École des Oubliés », tandis que Saint-Dizier abrite la « Villa Gwen », une clinique et une chapelle abandonnées. Le patrimoine rural haut-marnais inclut les ruines médiévales du « Château de la Motte », la scierie de Gudmont, l'abbaye de Beaulieu à Haute-Amance, les fonderies de Joinville, les hôtels thermaux de Bourbonne-les-Bains et des maisons à La Porte-du-Der, Ceffonds, Parnoy-en-Bassigny, Laferté-sur-Amance, Montheries et Pont-la-Ville11.",
+    "access_details": "Accès discret depuis les voies communales de Chaumont. Vigilance requise quant au voisinage et à l'état des planchers.",
+    "advice": "Équipement FFP3 recommandé, bottes de sécurité renforcées, éclairage double faisceau.",
+    "danger_details": "Risques d'effondrement partiel de toitures, présence possible de cavités ou de structures métalliques corrodées.",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80",
+        "caption": "Château de la Motte, Villa Gwen, Hôtel Lune & Scierie (Chaumont)"
+      }
+    ],
+    "reviews": [
+      {
+        "author": "Équipe Explorateurs Grand Est",
+        "date": "Récemment",
+        "rating": 17.7,
+        "comment": "Site répertorié dans le corpus analytique du Guide Grand Est. Atmosphère remarquable."
+      }
+    ]
   }
 ]

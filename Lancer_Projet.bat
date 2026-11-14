@@ -15,7 +15,7 @@ if exist "%~dp0venv\Scripts\python.exe" (
     echo [*] Environnement virtuel [venv] detecte.
     echo [*] Lancement automatique direct en cours...
     echo.
-    choice /c od /t 2 /d d /n /m "Appuyez sur [O] pour les Options (lancement dans 2s)... "
+    choice /c od /t 1 /d d /n /m "Appuyez sur [O] pour les Options (lancement dans 1s)... "
     if errorlevel 2 goto AUTO_RUN
     if errorlevel 1 goto OPTIONS_MENU
 )
@@ -155,7 +155,7 @@ goto OPTIONS_MENU
 
 :AUTO_RUN
 echo [*] Ouverture automatique du navigateur : http://localhost:8098...
-start "" cmd /c "timeout /t 2 /nobreak >nul & start http://localhost:8098"
+start "" cmd /c "timeout /t 1 /nobreak >nul & start http://localhost:8098"
 echo [*] Demarrage de server.py...
 "%PY_BIN%" "%~dp0server.py"
 if errorlevel 1 (
