@@ -193,7 +193,7 @@
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-map text-orange-400"></i>
                     <h2 class="text-xs font-bold text-white uppercase tracking-wider">Carte Interactive du Grand Est</h2>
-                    <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hidden sm:inline-flex">ESRI ArcGIS • 100% Libre & Sans Clé API</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hidden sm:inline-flex">OpenStreetMap & ESRI • 100% Libre & Gratuit</span>
                 </div>
                 
                 <div class="flex items-center gap-2 text-xs flex-wrap">
@@ -218,8 +218,8 @@
                         <i class="fa-solid fa-location-crosshairs"></i> <span class="hidden sm:inline">Ma Position</span>
                     </button>
 
-                    <button id="btnRecenter" class="bg-dark-800 hover:bg-dark-700 text-slate-300 px-2.5 py-1 rounded-lg border border-dark-700 transition-colors" title="Recentrer sur le Grand Est">
-                        <i class="fa-solid fa-arrows-to-dot mr-1"></i> Grand Est
+                    <button id="btnRecenter" class="bg-dark-800 hover:bg-dark-700 text-orange-400 font-bold px-3 py-1 rounded-lg border border-dark-700 transition-colors flex items-center gap-1.5 shadow-sm" title="Afficher tous les 59 spots du Grand Est">
+                        <i class="fa-solid fa-expand"></i> <span>Vue Régionale (59 spots)</span>
                     </button>
                 </div>
             </div>
@@ -431,12 +431,13 @@
             'Automobile': { icon: 'fa-car', color: '#3b82f6' }
         };
 
-        // 100% Free ESRI ArcGIS Layers (Zero API Key Required, No Blocked Tiles)
+        // 100% Free Open Layers (Zero API Key Required, No Blocked Tiles)
         const TILE_LAYERS = {
             streets: {
-                name: 'Plan Rues ESRI',
-                layer: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-                    attribution: '&copy; Esri &copy; OpenStreetMap contributors',
+                name: 'Plan France OSM',
+                layer: L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
+                    subdomains: 'abc',
+                    attribution: '&copy; OpenStreetMap France contributors',
                     maxZoom: 19
                 })
             },
@@ -455,10 +456,11 @@
                 })
             },
             topo: {
-                name: 'Relief ESRI',
-                layer: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
-                    attribution: '&copy; Esri &copy; USGS, NOAA',
-                    maxZoom: 19
+                name: 'Relief Topo',
+                layer: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+                    subdomains: 'abc',
+                    attribution: '&copy; OpenTopoMap contributors',
+                    maxZoom: 17
                 })
             }
         };
@@ -615,8 +617,11 @@
                     document.getElementById('selectSort').value = 'distance';
                     renderFilteredSpots();
 
-                    // Center map on user
-                    map.setView([userLocation.lat, userLocation.lon], 11);
+                    // Intelligent viewport: always include user AND closest spots so the map is NEVER empty!
+                    const bounds = L.latLngBounds([[userLocation.lat, userLocation.lon]]);
+                    const sortedByDist = [...allSpots].sort((a, b) => (a.distanceKm || 9999) - (b.distanceKm || 9999));
+                    sortedByDist.slice(0, 6).forEach(s => bounds.extend([s.lat, s.lon]));
+                    map.fitBounds(bounds, { padding: [50, 50], maxZoom: 12 });
                 },
                 (err) => {
                     console.warn("Géolocalisation refusée ou indisponible:", err);
@@ -684,7 +689,7 @@
                     : '';
 
                 // Itinerary URLs
-                const googleMapsDir = `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`;
+                const googleMapsDir = `https://www.google.com/maps/dir//${s.lat},${s.lon}`;
                 const appleMapsDir = `https://maps.apple.com/?daddr=${s.lat},${s.lon}&dirflg=d`;
 
                 // Detailed Rich Popup Content
@@ -750,7 +755,7 @@
                     ? `<span class="text-sky-400 font-mono font-bold text-[11px]"><i class="fa-solid fa-location-arrow"></i> ${s.distanceKm.toFixed(1)} km</span>`
                     : '';
 
-                const googleMapsDir = `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`;
+                const googleMapsDir = `https://www.google.com/maps/dir//${s.lat},${s.lon}`;
                 const appleMapsDir = `https://maps.apple.com/?daddr=${s.lat},${s.lon}&dirflg=d`;
 
                 card.innerHTML = `
@@ -833,7 +838,7 @@
 
             // GPS & Itinerary Links
             document.getElementById('modalGpsCoords').textContent = `${spot.lat.toFixed(5)}° N, ${spot.lon.toFixed(5)}° E`;
-            document.getElementById('linkGoogleMaps').href = `https://www.google.com/maps/dir/?api=1&destination=${spot.lat},${spot.lon}`;
+            document.getElementById('linkGoogleMaps').href = `https://www.google.com/maps/dir//${spot.lat},${spot.lon}`;
             document.getElementById('linkAppleMaps').href = `https://maps.apple.com/?daddr=${spot.lat},${spot.lon}&dirflg=d`;
             document.getElementById('linkWaze').href = `https://waze.com/ul?ll=${spot.lat},${spot.lon}&navigate=yes`;
 
@@ -899,9 +904,13 @@
         document.getElementById('btnHeaderGeolocate').addEventListener('click', () => triggerGeolocation(false));
         document.getElementById('btnMapGeolocate').addEventListener('click', () => triggerGeolocation(false));
 
-        // Map Recenter
+        // Map Recenter (Show all spots)
         document.getElementById('btnRecenter').addEventListener('click', () => {
-            map.setView([48.7, 6.2], 8);
+            if (markersLayer && markersLayer.getLayers().length > 0) {
+                map.fitBounds(markersLayer.getBounds(), { padding: [40, 40] });
+            } else {
+                map.setView([48.7, 6.2], 8);
+            }
         });
 
         // Modal Close

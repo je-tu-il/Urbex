@@ -155,7 +155,7 @@ goto OPTIONS_MENU
 
 :AUTO_RUN
 echo [*] Ouverture automatique du navigateur : http://localhost:8098...
-start "" cmd /c "timeout /t 1 /nobreak >nul & start http://localhost:8098"
+start "" cmd /c "timeout /t 1 /nobreak >nul & start http://localhost:8098?v=%RANDOM%"
 echo [*] Demarrage de server.py...
 "%PY_BIN%" "%~dp0server.py"
 if errorlevel 1 (
