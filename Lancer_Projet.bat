@@ -154,14 +154,23 @@ pause
 goto OPTIONS_MENU
 
 :AUTO_RUN
-echo [*] Ouverture automatique du navigateur : http://localhost:8098...
-start "" cmd /c "timeout /t 1 /nobreak >nul & start http://localhost:8098?v=%RANDOM%"
-echo [*] Demarrage de server.py...
+echo [*] Liberation du port 8098 si necessaire...
+for /f "tokens=5" %%a in ('netstat -aon ^| findstr ":8098" ^| findstr "LISTENING" 2^>nul') do (
+    taskkill /f /pid %%a >nul 2>&1
+)
+echo [*] Demarrage de server.py sur http://127.0.0.1:8098...
+echo [*] Ouverture automatique du navigateur dans quelques instants.
+echo [i] Laissez cette fenetre ouverte pendant votre navigation.
+echo.
 "%PY_BIN%" "%~dp0server.py"
 if errorlevel 1 (
     echo.
-    echo [!] Le programme s'est arrete avec une erreur (Code: %errorlevel%).
+    echo ========================================================
+    echo   [!] Le serveur s'est arrete (Code: %errorlevel%).
+    echo ========================================================
+    echo.
     pause
     exit /b %errorlevel%
 )
+pause
 exit /b 0

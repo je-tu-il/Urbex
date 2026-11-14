@@ -5,6 +5,10 @@ Port: 8098
 import os
 import sys
 import json
+import time
+import threading
+import subprocess
+import webbrowser
 import urllib.parse
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 import core_engine
@@ -134,12 +138,40 @@ class CustomHandler(SimpleHTTPRequestHandler):
         self.send_response(404)
         self.end_headers()
 
+def free_port(port):
+    """Tue automatiquement tout ancien processus bloquant le port"""
+    try:
+        out = subprocess.check_output(f'netstat -aon | findstr ":{port}" | findstr "LISTENING"', shell=True).decode()
+        current_pid = os.getpid()
+        for line in out.strip().splitlines():
+            parts = line.split()
+            if len(parts) >= 5:
+                pid = int(parts[-1])
+                if pid != current_pid and pid > 0:
+                    subprocess.run(f"taskkill /F /PID {pid}", shell=True, capture_output=True)
+    except Exception:
+        pass
+
+def launch_browser():
+    """Ouvre le navigateur sur http://127.0.0.1:8098 une fois le serveur prêt"""
+    time.sleep(0.4)
+    url = f"http://127.0.0.1:{PORT}"
+    try:
+        webbrowser.open(url)
+    except Exception:
+        pass
+
 if __name__ == "__main__":
     os.chdir(BASE_DIR)
+    free_port(PORT)
     ThreadingHTTPServer.allow_reuse_address = True
-    server = ThreadingHTTPServer(("", PORT), CustomHandler)
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", PORT), CustomHandler)
+    except OSError:
+        server = ThreadingHTTPServer(("", PORT), CustomHandler)
     server.daemon_threads = True
-    print(f"[Urbex Grand Est] Serveur actif sur http://localhost:{PORT}", flush=True)
+    print(f"[Urbex Grand Est] Serveur actif sur http://127.0.0.1:{PORT}", flush=True)
+    threading.Thread(target=launch_browser, daemon=True).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:
