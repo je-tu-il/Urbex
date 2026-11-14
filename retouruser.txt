@@ -1,0 +1,4 @@
+Je veux tout les spots sur la map avec le detail
+Possible de demander la localisation pour m'afifcher l'endroit
+possible de mettre itenerrais et ca renvoie sur google maps plan de apple ou autre vers l'emplacement exact
+Impossible de visualiser la map car clé api required, trouve une solution
