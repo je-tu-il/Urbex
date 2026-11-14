@@ -1,17 +1,27 @@
 """
-Urbex Grand Est - Backend Server & API
+Urbex Grand Est - Multi-threaded Backend Server & API
 Port: 8098
 """
 import os
 import sys
 import json
 import urllib.parse
-import http.server
-import socketserver
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 import core_engine
 
 PORT = 8098
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+def send_json(handler, status_code, obj):
+    data = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+    handler.send_response(status_code)
+    handler.send_header("Content-Type", "application/json; charset=utf-8")
+    handler.send_header("Content-Length", str(len(data)))
+    handler.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+    handler.send_header("Pragma", "no-cache")
+    handler.send_header("Expires", "0")
+    handler.end_headers()
+    handler.wfile.write(data)
 
 def handle_get(handler, parsed):
     path = parsed.path
@@ -26,10 +36,7 @@ def handle_get(handler, parsed):
         max_d = int(query_params.get("max_danger", [5])[0])
 
         filtered = core_engine.filter_spots(spots, query=q, department=dept, typology=typ, min_score=min_s, max_danger=max_d)
-        handler.send_response(200)
-        handler.send_header("Content-Type", "application/json; charset=utf-8")
-        handler.end_headers()
-        handler.wfile.write(json.dumps({"spots": filtered, "total": len(filtered)}, ensure_ascii=False).encode("utf-8"))
+        send_json(handler, 200, {"spots": filtered, "total": len(filtered)})
         return True
 
     if path.startswith("/api/spots/"):
@@ -37,20 +44,21 @@ def handle_get(handler, parsed):
         spots = core_engine.load_spots()
         spot = next((s for s in spots if s.get("id") == spot_id), None)
         if spot:
-            handler.send_response(200)
-            handler.send_header("Content-Type", "application/json; charset=utf-8")
-            handler.end_headers()
-            handler.wfile.write(json.dumps(spot, ensure_ascii=False).encode("utf-8"))
-            return True
+            send_json(handler, 200, spot)
+        else:
+            send_json(handler, 404, {"error": "Spot not found"})
+        return True
 
     if path == "/api/export/gpx":
         spots = core_engine.load_spots()
-        gpx_content = core_engine.generate_gpx_export(spots)
+        gpx_content = core_engine.generate_gpx_export(spots).encode("utf-8")
         handler.send_response(200)
         handler.send_header("Content-Type", "application/gpx+xml; charset=utf-8")
-        handler.send_header("Content-Disposition", "attachment; filename=\"urbex_grand_est.gpx\"")
+        handler.send_header("Content-Length", str(len(gpx_content)))
+        handler.send_header("Content-Disposition", 'attachment; filename="urbex_grand_est.gpx"')
+        handler.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
         handler.end_headers()
-        handler.wfile.write(gpx_content.encode("utf-8"))
+        handler.wfile.write(gpx_content)
         return True
 
     if path == "/api/stats":
@@ -70,10 +78,7 @@ def handle_get(handler, parsed):
             "by_department": depts,
             "by_typology": typs
         }
-        handler.send_response(200)
-        handler.send_header("Content-Type", "application/json; charset=utf-8")
-        handler.end_headers()
-        handler.wfile.write(json.dumps(stats, ensure_ascii=False).encode("utf-8"))
+        send_json(handler, 200, stats)
         return True
 
     return False
@@ -86,19 +91,21 @@ def handle_post(handler, parsed, payload):
         rating = payload.get("rating", 15.0)
         comment = payload.get("comment", "")
         success, msg = core_engine.add_spot_review(spot_id, author, rating, comment)
-        
-        handler.send_response(200 if success else 400)
-        handler.send_header("Content-Type", "application/json; charset=utf-8")
-        handler.end_headers()
-        handler.wfile.write(json.dumps({"success": success, "message": msg}, ensure_ascii=False).encode("utf-8"))
+        send_json(handler, 200 if success else 400, {"success": success, "message": msg})
         return True
     return False
 
-class CustomHandler(http.server.SimpleHTTPRequestHandler):
+class CustomHandler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=BASE_DIR, **kwargs)
+
     def end_headers(self):
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+        self.send_header("Pragma", "no-cache")
+        self.send_header("Expires", "0")
         super().end_headers()
 
     def do_OPTIONS(self):
@@ -108,10 +115,7 @@ class CustomHandler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         if parsed.path == "/health":
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.end_headers()
-            self.wfile.write(json.dumps({"status": "healthy", "service": "Urbex_Grand_Est", "port": PORT}).encode("utf-8"))
+            send_json(self, 200, {"status": "healthy", "service": "Urbex_Grand_Est", "port": PORT, "spots": len(core_engine.load_spots())})
             return
         if handle_get(self, parsed):
             return
@@ -131,8 +135,14 @@ class CustomHandler(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
 
 if __name__ == "__main__":
-    socketserver.TCPServer.allow_reuse_address = True
     os.chdir(BASE_DIR)
-    with socketserver.TCPServer(("", PORT), CustomHandler) as httpd:
-        print(f"[Urbex Grand Est] Serveur actif sur http://localhost:{PORT}", flush=True)
-        httpd.serve_forever()
+    ThreadingHTTPServer.allow_reuse_address = True
+    server = ThreadingHTTPServer(("", PORT), CustomHandler)
+    server.daemon_threads = True
+    print(f"[Urbex Grand Est] Serveur actif sur http://localhost:{PORT}", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()

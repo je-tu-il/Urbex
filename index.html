@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <!-- Fallback embedded dataset for 100% offline & local file:// support -->
-    <script src="spots_data.js"></script>
+    <script src="spots_data.js?v=59"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -193,20 +193,23 @@
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-map text-orange-400"></i>
                     <h2 class="text-xs font-bold text-white uppercase tracking-wider">Carte Interactive du Grand Est</h2>
-                    <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hidden sm:inline-flex">OpenStreetMap • Sans Clé API</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hidden sm:inline-flex">ESRI ArcGIS • 100% Libre & Sans Clé API</span>
                 </div>
                 
                 <div class="flex items-center gap-2 text-xs flex-wrap">
-                    <!-- Map Layer Switcher (No API Key Required) -->
+                    <!-- Map Layer Switcher (100% Free ESRI Layers - No API Key Required) -->
                     <div class="inline-flex rounded-lg border border-dark-700 bg-dark-950 p-0.5 text-[11px]" id="layerSwitcher">
-                        <button id="btnLayerOsm" class="px-2.5 py-1 rounded-md bg-orange-600 text-white font-semibold transition-all shadow-sm">
-                            🗺️ Standard OSM
+                        <button id="btnLayerStreets" class="px-2.5 py-1 rounded-md bg-orange-600 text-white font-semibold transition-all shadow-sm">
+                            🗺️ Rues
                         </button>
                         <button id="btnLayerSat" class="px-2.5 py-1 rounded-md text-slate-300 hover:text-white transition-all">
-                            🛰️ Satellite ESRI
+                            🛰️ Satellite
                         </button>
                         <button id="btnLayerDark" class="px-2.5 py-1 rounded-md text-slate-300 hover:text-white transition-all">
-                            🌙 Sombre ESRI
+                            🌙 Sombre
+                        </button>
+                        <button id="btnLayerTopo" class="px-2.5 py-1 rounded-md text-slate-300 hover:text-white transition-all">
+                            ⛰️ Relief
                         </button>
                     </div>
 
@@ -428,12 +431,12 @@
             'Automobile': { icon: 'fa-car', color: '#3b82f6' }
         };
 
-        // 100% Free Open Layers (Zero API Key Required)
+        // 100% Free ESRI ArcGIS Layers (Zero API Key Required, No Blocked Tiles)
         const TILE_LAYERS = {
-            osm: {
-                name: 'Standard OSM',
-                layer: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    attribution: '&copy; OpenStreetMap contributors',
+            streets: {
+                name: 'Plan Rues ESRI',
+                layer: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+                    attribution: '&copy; Esri &copy; OpenStreetMap contributors',
                     maxZoom: 19
                 })
             },
@@ -447,8 +450,15 @@
             dark: {
                 name: 'Sombre ESRI',
                 layer: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-                    attribution: '&copy; Esri &copy; OpenStreetMap contributors',
+                    attribution: '&copy; Esri &copy; HERE, Garmin',
                     maxZoom: 18
+                })
+            },
+            topo: {
+                name: 'Relief ESRI',
+                layer: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+                    attribution: '&copy; Esri &copy; USGS, NOAA',
+                    maxZoom: 19
                 })
             }
         };
@@ -469,8 +479,8 @@
             // Center of Grand Est region (Nancy/Metz)
             map = L.map('map', { zoomControl: true }).setView([48.7, 6.2], 8);
             
-            // Standard OSM as primary (guaranteed 100% free, no API key)
-            setMapLayer('osm');
+            // Standard ESRI Streets as primary (100% free, zero API key)
+            setMapLayer('streets');
 
             markersLayer = L.layerGroup().addTo(map);
         }
@@ -479,14 +489,16 @@
             if (activeTileLayer) {
                 map.removeLayer(activeTileLayer);
             }
+            if (!TILE_LAYERS[key]) key = 'streets';
             activeTileLayer = TILE_LAYERS[key].layer;
             activeTileLayer.addTo(map);
 
             // Update UI buttons
             const btns = {
-                osm: document.getElementById('btnLayerOsm'),
+                streets: document.getElementById('btnLayerStreets'),
                 sat: document.getElementById('btnLayerSat'),
-                dark: document.getElementById('btnLayerDark')
+                dark: document.getElementById('btnLayerDark'),
+                topo: document.getElementById('btnLayerTopo')
             };
 
             Object.entries(btns).forEach(([k, btn]) => {
@@ -499,37 +511,41 @@
             });
         }
 
-        async function loadSpots() {
-            if (window.location.protocol === 'file:' || !window.location.host) {
-                if (window.URBEX_SPOTS_DATA && Array.isArray(window.URBEX_SPOTS_DATA)) {
-                    allSpots = window.URBEX_SPOTS_DATA;
-                }
-            } else {
-                try {
-                    const res = await fetch('/api/spots');
-                    if (!res.ok) throw new Error("HTTP error " + res.status);
-                    const data = await res.json();
-                    allSpots = data.spots || [];
-                } catch (err) {
-                    console.warn("API non joignable, bascule sur les données intégrées :", err);
-                    if (window.URBEX_SPOTS_DATA && Array.isArray(window.URBEX_SPOTS_DATA)) {
-                        allSpots = window.URBEX_SPOTS_DATA;
-                    } else {
-                        try {
-                            const res = await fetch('spots_database.json');
-                            allSpots = await res.json();
-                        } catch (e2) {
-                            console.error("Échec total chargement spots :", e2);
-                        }
-                    }
-                }
-            }
+        function updateBadges() {
             const count = allSpots.length;
             const badge = document.getElementById('spotsBadgeCount');
             if (badge) badge.textContent = `${count} spots vérifiés`;
             const label = document.getElementById('spotsCountLabel');
             if (label) label.textContent = `${count} spots`;
-            renderFilteredSpots();
+        }
+
+        async function loadSpots() {
+            // Instant synchronous hydration (0 ms latency)
+            if (window.URBEX_SPOTS_DATA && Array.isArray(window.URBEX_SPOTS_DATA) && window.URBEX_SPOTS_DATA.length > 0) {
+                allSpots = window.URBEX_SPOTS_DATA;
+                updateBadges();
+                renderFilteredSpots();
+            }
+
+            // If running on HTTP/HTTPS server, fetch latest dynamic spots & reviews with timeout
+            if (window.location.protocol.startsWith('http')) {
+                try {
+                    const ctrl = new AbortController();
+                    const to = setTimeout(() => ctrl.abort(), 2000);
+                    const res = await fetch('/api/spots', { signal: ctrl.signal, cache: 'no-store' });
+                    clearTimeout(to);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data.spots && Array.isArray(data.spots) && data.spots.length > 0) {
+                            allSpots = data.spots;
+                            updateBadges();
+                            renderFilteredSpots();
+                        }
+                    }
+                } catch (err) {
+                    console.info("API locale / distante non prioritaire, spots embarqués actifs :", err);
+                }
+            }
         }
 
         function createCustomIcon(spot) {
@@ -546,9 +562,9 @@
         }
 
         // Geolocation Engine
-        function triggerGeolocation() {
+        function triggerGeolocation(silent = false) {
             if (!navigator.geolocation) {
-                alert("La géolocalisation n'est pas supportée par votre navigateur.");
+                if (!silent) alert("La géolocalisation n'est pas supportée par votre navigateur.");
                 return;
             }
 
@@ -568,12 +584,12 @@
                     if (userMarker) map.removeLayer(userMarker);
                     const userIcon = L.divIcon({
                         className: 'user-radar-wrapper',
-                        html: '<div class="user-location-pin" title="Votre position actuelle"><div class="w-2 h-2 rounded-full bg-white"></div></div>',
+                        html: '<div class="user-location-pin" title="Votre position actuelle"><div class="w-2.5 h-2.5 rounded-full bg-white"></div></div>',
                         iconSize: [24, 24],
                         iconAnchor: [12, 12]
                     });
-                    userMarker = L.marker([userLocation.lat, userLocation.lon], { icon: userIcon, zIndexOffset: 1000 }).addTo(map);
-                    userMarker.bindPopup('<strong class="text-xs text-white">📍 Vous êtes ici</strong>').openPopup();
+                    userMarker = L.marker([userLocation.lat, userLocation.lon], { icon: userIcon, zIndexOffset: 2000 }).addTo(map);
+                    userMarker.bindPopup('<strong class="text-xs text-white">📍 Votre position actuelle</strong><br><span class="text-[11px] text-sky-400 font-mono">' + userLocation.lat.toFixed(4) + '°, ' + userLocation.lon.toFixed(4) + '°</span>').openPopup();
 
                     // Calculate distances for all spots
                     allSpots.forEach(s => {
@@ -600,14 +616,16 @@
                     renderFilteredSpots();
 
                     // Center map on user
-                    map.setView([userLocation.lat, userLocation.lon], 10);
+                    map.setView([userLocation.lat, userLocation.lon], 11);
                 },
                 (err) => {
-                    console.warn("Erreur géolocalisation:", err);
+                    console.warn("Géolocalisation refusée ou indisponible:", err);
                     btns.forEach(b => {
                         if (b) b.innerHTML = '<i class="fa-solid fa-location-arrow"></i> <span class="hidden sm:inline">Me Géolocaliser</span>';
                     });
-                    alert("Impossible de déterminer votre position. Vérifiez les autorisations de localisation de votre navigateur.");
+                    if (!silent) {
+                        alert("Impossible de déterminer votre position. Vérifiez les autorisations de localisation de votre navigateur.");
+                    }
                 },
                 { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }
             );
@@ -668,7 +686,6 @@
                 // Itinerary URLs
                 const googleMapsDir = `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`;
                 const appleMapsDir = `https://maps.apple.com/?daddr=${s.lat},${s.lon}&dirflg=d`;
-                const appleMapsDir = `https://maps.apple.com/?daddr=${s.lat},${s.lon}&dirflg=d`;
 
                 // Detailed Rich Popup Content
                 const popupContent = `
@@ -716,6 +733,7 @@
                 `;
                 marker.bindPopup(popupContent, { maxWidth: 280 });
                 markersLayer.addLayer(marker);
+                markerMap[s.id] = marker;
             });
 
             // Update Sidebar List
@@ -752,26 +770,43 @@
                             </div>
                         </div>
                     </div>
-                    <div class="flex items-center justify-between pt-1 border-t border-dark-800/60 text-[10px]">
-                        <span class="px-1.5 py-0.5 rounded bg-dark-900 border border-dark-800 text-slate-300">${s.typology}</span>
+                    <div class="flex items-center justify-between pt-2 border-t border-dark-800/80 text-[11px] gap-1 flex-wrap">
                         <div class="flex items-center gap-1">
-                            <a href="${googleMapsDir}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-blue-600/20 hover:bg-blue-600/40 text-blue-400 border border-blue-500/30 transition-colors flex items-center gap-1" title="Itinéraire Google Maps" onclick="event.stopPropagation();">
+                            <button onclick="event.stopPropagation(); openSpotModal('${s.id}')" class="px-2 py-0.5 rounded bg-orange-600 hover:bg-orange-500 text-white font-bold transition-colors flex items-center gap-1 shadow-sm text-[10px]" title="Ouvrir directement la fiche complète">
+                                <i class="fa-solid fa-book-open"></i> Fiche
+                            </button>
+                            <button onclick="event.stopPropagation(); zoomToSpot('${s.id}')" class="px-2 py-0.5 rounded bg-dark-900 hover:bg-dark-800 text-slate-300 border border-dark-700 transition-colors flex items-center gap-1 text-[10px]" title="Centrer et afficher sur la carte">
+                                <i class="fa-solid fa-location-dot text-orange-400"></i> Carte
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <a href="${googleMapsDir}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-blue-600/20 hover:bg-blue-600/40 text-blue-400 border border-blue-500/30 transition-colors flex items-center gap-1 text-[10px]" title="Itinéraire Google Maps" onclick="event.stopPropagation();">
                                 <i class="fa-brands fa-google"></i> Itinéraire
                             </a>
-                            <a href="${appleMapsDir}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors flex items-center gap-1" title="Itinéraire Apple Plans" onclick="event.stopPropagation();">
+                            <a href="${appleMapsDir}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors flex items-center gap-1 text-[10px]" title="Itinéraire Apple Plans" onclick="event.stopPropagation();">
                                 <i class="fa-brands fa-apple"></i>
                             </a>
-                            <span class="text-slate-500 ml-1">Danger ${s.danger_level}/5</span>
                         </div>
                     </div>
                 `;
                 card.addEventListener('click', () => {
-                    map.setView([s.lat, s.lon], 13);
+                    zoomToSpot(s.id);
                     openSpotModal(s.id);
                 });
                 listEl.appendChild(card);
             });
         }
+
+        let markerMap = {};
+
+        window.zoomToSpot = function(spotId) {
+            const spot = allSpots.find(s => s.id === spotId);
+            if (!spot) return;
+            map.setView([spot.lat, spot.lon], 14);
+            if (markerMap[spot.id]) {
+                markerMap[spot.id].openPopup();
+            }
+        };
 
         window.openSpotModal = function(spotId) {
             const spot = allSpots.find(s => s.id === spotId);
@@ -855,13 +890,14 @@
         });
 
         // Layer Switcher Buttons
-        document.getElementById('btnLayerOsm').addEventListener('click', () => setMapLayer('osm'));
+        document.getElementById('btnLayerStreets').addEventListener('click', () => setMapLayer('streets'));
         document.getElementById('btnLayerSat').addEventListener('click', () => setMapLayer('sat'));
         document.getElementById('btnLayerDark').addEventListener('click', () => setMapLayer('dark'));
+        document.getElementById('btnLayerTopo').addEventListener('click', () => setMapLayer('topo'));
 
         // Geolocation Buttons
-        document.getElementById('btnHeaderGeolocate').addEventListener('click', triggerGeolocation);
-        document.getElementById('btnMapGeolocate').addEventListener('click', triggerGeolocation);
+        document.getElementById('btnHeaderGeolocate').addEventListener('click', () => triggerGeolocation(false));
+        document.getElementById('btnMapGeolocate').addEventListener('click', () => triggerGeolocation(false));
 
         // Map Recenter
         document.getElementById('btnRecenter').addEventListener('click', () => {
@@ -932,6 +968,10 @@
         window.addEventListener('DOMContentLoaded', () => {
             initMap();
             loadSpots();
+            // Automatically prompt for geolocation on startup
+            setTimeout(() => {
+                triggerGeolocation(true);
+            }, 300);
         });
     </script>
 </body>
