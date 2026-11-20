@@ -107,13 +107,25 @@
                 </button>
             </div>
         </div>
+
+        <!-- Mobile/Half-Screen View Switcher (Visible when screen < lg) -->
+        <div class="flex items-center justify-center pb-2.5 px-4 lg:hidden">
+            <div class="inline-flex rounded-xl bg-dark-950 border border-dark-700 p-1 text-xs gap-1 shadow-md">
+                <button id="btnTabList" onclick="switchMobileTab('list')" class="px-5 py-1.5 rounded-lg bg-orange-600 text-white font-bold flex items-center gap-1.5 transition-all shadow-sm">
+                    <i class="fa-solid fa-list-ul"></i> Liste (59)
+                </button>
+                <button id="btnTabMap" onclick="switchMobileTab('map')" class="px-5 py-1.5 rounded-lg text-slate-300 hover:text-white font-semibold flex items-center gap-1.5 transition-all">
+                    <i class="fa-solid fa-map-location-dot text-orange-400"></i> Carte Interactive
+                </button>
+            </div>
+        </div>
     </header>
 
     <!-- Main Content Layout (Sidebar + Map) -->
     <main class="flex-1 max-w-7xl w-full mx-auto p-4 flex flex-col lg:flex-row gap-5">
 
         <!-- Sidebar / Filter Panel & Spots List -->
-        <aside class="w-full lg:w-96 flex flex-col gap-4 flex-shrink-0">
+        <aside id="sidebarPanel" class="w-full lg:w-96 flex flex-col gap-4 flex-shrink-0">
             
             <!-- Filters Card -->
             <div class="bg-dark-900 border border-dark-800 rounded-2xl p-4 shadow-xl space-y-3">
@@ -174,7 +186,7 @@
             </div>
 
             <!-- List of filtered spots -->
-            <div class="bg-dark-900 border border-dark-800 rounded-2xl p-3 shadow-xl flex-1 flex flex-col min-h-[350px] lg:max-h-[640px]">
+            <div class="bg-dark-900 border border-dark-800 rounded-2xl p-3 shadow-xl flex-1 flex flex-col min-h-[350px] md:max-h-[640px]">
                 <div class="flex items-center justify-between px-2 pb-2 border-b border-dark-800">
                     <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Lieux Répertoriés</span>
                     <span id="spotsCountLabel" class="text-xs text-orange-400 font-mono font-bold">59 spots</span>
@@ -188,7 +200,7 @@
         </aside>
 
         <!-- Interactive Map Container -->
-        <section class="flex-1 bg-dark-900 border border-dark-800 rounded-2xl p-4 shadow-xl flex flex-col space-y-3 min-h-[500px]">
+        <section id="mapSection" class="w-full flex-1 bg-dark-900 border border-dark-800 rounded-2xl p-4 shadow-xl flex-col space-y-3 min-h-[500px] hidden lg:flex">
             <div class="flex items-center justify-between flex-wrap gap-2">
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-map text-orange-400"></i>
@@ -420,6 +432,7 @@
         let selectedSpot = null;
         let userLocation = null;
         let activeTileLayer = null;
+        let markerMap = {};
 
         const typologyIcons = {
             'Industriel': { icon: 'fa-industry', color: '#f97316' },
@@ -672,6 +685,7 @@
 
             // Update Map Markers
             markersLayer.clearLayers();
+            markerMap = {};
             filtered.forEach(s => {
                 const marker = L.marker([s.lat, s.lon], { icon: createCustomIcon(s) });
                 
@@ -796,21 +810,56 @@
                 `;
                 card.addEventListener('click', () => {
                     zoomToSpot(s.id);
-                    openSpotModal(s.id);
                 });
                 listEl.appendChild(card);
             });
         }
 
-        let markerMap = {};
+        function switchMobileTab(tab) {
+            const btnList = document.getElementById('btnTabList');
+            const btnMap = document.getElementById('btnTabMap');
+            const sidebar = document.getElementById('sidebarPanel');
+            const mapSec = document.getElementById('mapSection');
+            if (!sidebar || !mapSec) return;
+
+            if (tab === 'map') {
+                if (btnMap) btnMap.className = 'px-5 py-1.5 rounded-lg bg-orange-600 text-white font-bold flex items-center gap-1.5 transition-all shadow-sm';
+                if (btnList) btnList.className = 'px-5 py-1.5 rounded-lg text-slate-400 hover:text-white font-semibold flex items-center gap-1.5 transition-all';
+                sidebar.style.display = 'none';
+                mapSec.style.display = 'flex';
+                mapSec.classList.remove('hidden');
+                setTimeout(() => {
+                    if (map) {
+                        map.invalidateSize();
+                        renderFilteredSpots();
+                    }
+                }, 100);
+            } else {
+                if (btnList) btnList.className = 'px-5 py-1.5 rounded-lg bg-orange-600 text-white font-bold flex items-center gap-1.5 transition-all shadow-sm';
+                if (btnMap) btnMap.className = 'px-5 py-1.5 rounded-lg text-slate-400 hover:text-white font-semibold flex items-center gap-1.5 transition-all';
+                mapSec.style.display = '';
+                mapSec.classList.add('hidden');
+                sidebar.style.display = '';
+                sidebar.classList.remove('hidden');
+            }
+        }
+        window.switchMobileTab = switchMobileTab;
 
         window.zoomToSpot = function(spotId) {
             const spot = allSpots.find(s => s.id === spotId);
             if (!spot) return;
-            map.setView([spot.lat, spot.lon], 14);
-            if (markerMap[spot.id]) {
-                markerMap[spot.id].openPopup();
-            }
+            switchMobileTab('map');
+            setTimeout(() => {
+                if (map) {
+                    map.invalidateSize();
+                    map.setView([spot.lat, spot.lon], 15);
+                }
+                setTimeout(() => {
+                    if (markerMap[spot.id]) {
+                        markerMap[spot.id].openPopup();
+                    }
+                }, 100);
+            }, 150);
         };
 
         window.openSpotModal = function(spotId) {
@@ -904,8 +953,15 @@
         document.getElementById('btnHeaderGeolocate').addEventListener('click', () => triggerGeolocation(false));
         document.getElementById('btnMapGeolocate').addEventListener('click', () => triggerGeolocation(false));
 
+        // Mobile / Small Screen View Switcher Buttons
+        const tabListBtn = document.getElementById('btnTabList');
+        if (tabListBtn) tabListBtn.addEventListener('click', () => switchMobileTab('list'));
+        const tabMapBtn = document.getElementById('btnTabMap');
+        if (tabMapBtn) tabMapBtn.addEventListener('click', () => switchMobileTab('map'));
+
         // Map Recenter (Show all spots)
         document.getElementById('btnRecenter').addEventListener('click', () => {
+            if (map) map.invalidateSize();
             if (markersLayer && markersLayer.getLayers().length > 0) {
                 map.fitBounds(markersLayer.getBounds(), { padding: [40, 40] });
             } else {
@@ -916,6 +972,18 @@
         // Modal Close
         document.getElementById('btnCloseModal').addEventListener('click', () => {
             document.getElementById('detailModal').classList.add('hidden');
+        });
+
+        // Close modal on click backdrop or Escape key
+        document.getElementById('detailModal').addEventListener('click', (e) => {
+            if (e.target.id === 'detailModal') {
+                document.getElementById('detailModal').classList.add('hidden');
+            }
+        });
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.getElementById('detailModal').classList.add('hidden');
+            }
         });
 
         // Copy GPS Coordinates
